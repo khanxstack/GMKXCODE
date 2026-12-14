@@ -141,10 +141,10 @@ export function HeaderNav({ onOpenContact, onReplayIntro }: HeaderNavProps) {
   return (
     <>
       {/* Floating Navigation */}
-      <header className="sticky top-4 z-40 px-gutter-md md:px-page-margin">
-        <nav
+        <header className="fixed top-0 left-0 right-0 w-full z-[60] pt-4 px-gutter-md md:px-page-margin pointer-events-none transform-gpu">
+        <nav     
           aria-label="Primary Navigation"
-          className="max-w-7xl mx-auto px-5 py-3 rounded-full bg-surface-container-low/90 backdrop-blur-md border border-outline-variant flex items-center justify-between gap-4"
+          className="pointer-events-auto max-w-7xl mx-auto px-5 py-3 rounded-full bg-surface-container-low/90 backdrop-blur-md border border-outline-variant flex items-center justify-between gap-4"
         >
           <a
             href="#hero"
