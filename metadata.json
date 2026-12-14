@@ -1,0 +1,6 @@
+{
+  "name": "GMKXCODE — Kinetic Portfolio",
+  "description": "Interactive engineering portfolio for Ghulam Mohammed Khan Asim showcasing Python full-stack systems, machine learning research, cloud architecture, and cybersecurity foundations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
