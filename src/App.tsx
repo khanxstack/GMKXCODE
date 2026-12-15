@@ -1,282 +1,334 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
 
-import { useCallback, useEffect, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { PROJECTS, ProjectItem, CertificateItem } from './data/portfolioData';
-import { KineticChrome } from './components/KineticChrome';
-import { WelcomeGate } from './components/WelcomeGate';
-import { HeaderNav } from './components/HeaderNav';
-import { HeroSection } from './components/HeroSection';
-import { ProjectsSection } from './components/ProjectsSection';
-import { StackSection } from './components/StackSection';
-import { SkillsSection } from './components/SkillsSection';
-import { JourneySection } from './components/JourneySection';
-import { CertificationsSection, LocalCertificateUpload } from './components/CertificationsSection';
-import { ResumeSection } from './components/ResumeSection';
-import { ContactSection } from './components/ContactSection';
-import { ProjectModal } from './components/ProjectModal';
-import { CertificateModal, PreviewTarget } from './components/CertificateModal';
-import { ContactModal } from './components/ContactModal';
-import { SuccessModal } from './components/SuccessModal';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 
-gsap.registerPlugin(ScrollTrigger);
+import { FloatingCommandCenter } from './components/FloatingCommandCenter';
+import { ExperienceMode, HeaderNav } from './components/HeaderNav';
+import {
+  ContactModal,
+  PreviewModal,
+  PreviewPayload,
+  ProjectModal,
+  SuccessConfirmationModal,
+} from './components/PortfolioModals';
+import { BootSequenceOverlay, WelcomeGate } from './components/WelcomeGate';
+import { ProjectRecord } from './data/portfolioData';
 
-const WELCOME_SESSION_KEY = 'gmkxcode_welcome_completed';
+// Lazy-loaded components
+const AiIntelligenceCenter = lazy(() =>
+  import('./components/AiIntelligenceCenter').then((m) => ({
+    default: m.AiIntelligenceCenter,
+  }))
+);
+
+const MainPortfolio = lazy(() =>
+  import('./components/MainPortfolio').then((m) => ({
+    default: m.MainPortfolio,
+  }))
+);
+
+const ProjectLab = lazy(() =>
+  import('./components/ProjectLab').then((m) => ({
+    default: m.ProjectLab,
+  }))
+);
+
+const RecruiterMode = lazy(() =>
+  import('./components/RecruiterMode').then((m) => ({
+    default: m.RecruiterMode,
+  }))
+);
 
 export default function App() {
   const [welcomeCompleted, setWelcomeCompleted] = useState<boolean>(() => {
     try {
-      return sessionStorage.getItem(WELCOME_SESSION_KEY) === '1';
+      return sessionStorage.getItem('gmkxcode_welcome_completed') === '1';
     } catch {
       return false;
     }
   });
-  const [warpActive, setWarpActive] = useState(false);
 
-  const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
-  const [previewTarget, setPreviewTarget] = useState<PreviewTarget | null>(null);
+  const [showBoot, setShowBoot] = useState(false);
+  const [pendingScrollTarget, setPendingScrollTarget] = useState<string | null>(null);
+
+  const [mode, setMode] = useState<ExperienceMode>('developer');
+  const [activeSection, setActiveSection] = useState<string>('hero');
+  const [labInitialProjectId, setLabInitialProjectId] = useState<string | undefined>(
+    undefined
+  );
+
+  // Modals & Overlays
+  const [selectedProject, setSelectedProject] = useState<ProjectRecord | null>(null);
+  const [previewPayload, setPreviewPayload] = useState<PreviewPayload | null>(null);
   const [contactOpen, setContactOpen] = useState(false);
-  const [contactProjectTitle, setContactProjectTitle] = useState<string | null>(null);
+  const [contactTopic, setContactTopic] = useState<string | undefined>(undefined);
   const [successOpen, setSuccessOpen] = useState(false);
+  const [aiOpen, setAiOpen] = useState(false);
+  const [aiTab, setAiTab] = useState<string>('chat');
 
-  // Sync welcome-completed class on <html>
+  // Keeps AI Intelligence Center mounted after its first opening
+  const [aiEverOpened, setAiEverOpened] = useState(false);
+
+  // Achievement Toast
+  const [achievementToast, setAchievementToast] = useState<{
+    title: string;
+    detail: string;
+  } | null>(null);
+
+  const notifyAchievement = useCallback((title: string, detail: string) => {
+    setAchievementToast({ title, detail });
+  }, []);
+
   useEffect(() => {
-    document.documentElement.classList.toggle('welcome-completed', welcomeCompleted);
-    try {
-      if (welcomeCompleted) {
-        sessionStorage.setItem(WELCOME_SESSION_KEY, '1');
-      } else {
-        sessionStorage.removeItem(WELCOME_SESSION_KEY);
-      }
-    } catch {
-      // ignore storage errors
-    }
-  }, [welcomeCompleted]);
+    if (!achievementToast) return;
 
-  // GSAP ScrollTrigger Reveals
+    const t = window.setTimeout(() => setAchievementToast(null), 4000);
+
+    return () => window.clearTimeout(t);
+  }, [achievementToast]);
+
+  // Active Section Observer when in Developer Mode
   useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return;
+    if (!welcomeCompleted || mode !== 'developer') return;
 
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('.gs-reveal').forEach((el, index) => {
-        gsap.from(el, {
-          y: 24,
-          duration: 0.6,
-          ease: 'power3.out',
-          delay: (index % 3) * 0.06,
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 92%',
-            once: true,
-          },
+    const ids = [
+      'hero',
+      'projects',
+      'stack',
+      'skills',
+      'journey',
+      'certifications',
+      'resume',
+      'contact',
+    ];
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
         });
-      });
+      },
+      { rootMargin: '-35% 0px -45% 0px', threshold: 0.05 }
+    );
+
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
     });
 
-    return () => ctx.revert();
-  }, [welcomeCompleted]);
+    return () => observer.disconnect();
+  }, [welcomeCompleted, mode]);
 
-  const enterPortfolio = useCallback(
-    (targetSelector = '#hero', options?: { fromPopState?: boolean; instant?: boolean }) => {
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const revealAndNavigate = () => {
+  const finishBootAndEnter = useCallback(() => {
+    setShowBoot(false);
+    setWelcomeCompleted(true);
+
+    try {
+      sessionStorage.setItem('gmkxcode_welcome_completed', '1');
+    } catch {
+      // Ignore storage errors
+    }
+
+    if (pendingScrollTarget) {
+      window.setTimeout(() => {
+        document
+          .querySelector(pendingScrollTarget)
+          ?.scrollIntoView({ behavior: 'smooth' });
+
+        setPendingScrollTarget(null);
+      }, 100);
+    }
+  }, [pendingScrollTarget]);
+
+  const handleEnterPortfolio = useCallback(
+    (targetSection = '#hero', options?: { skipBoot?: boolean }) => {
+      setPendingScrollTarget(targetSection);
+
+      if (options?.skipBoot) {
         setWelcomeCompleted(true);
-        requestAnimationFrame(() => ScrollTrigger.refresh());
-        if (!options?.fromPopState) {
-          try {
-            history.pushState({ view: 'portfolio', target: targetSelector }, '', targetSelector);
-          } catch {
-            // ignore
-          }
-        }
-        window.setTimeout(() => {
-          if (targetSelector === '#hero') {
-            window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
-          } else {
-            const dest = document.querySelector(targetSelector);
-            dest?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-          }
-        }, 40);
-      };
 
-      if (!reduced && !options?.instant) {
-        setWarpActive(false);
-        requestAnimationFrame(() => setWarpActive(true));
+        try {
+          sessionStorage.setItem('gmkxcode_welcome_completed', '1');
+        } catch {
+          // Ignore storage errors
+        }
+
         window.setTimeout(() => {
-          revealAndNavigate();
-          window.setTimeout(() => setWarpActive(false), 500);
-        }, 180);
+          document
+            .querySelector(targetSection)
+            ?.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
       } else {
-        revealAndNavigate();
+        setShowBoot(true);
       }
     },
     []
   );
 
-  const replayWelcomeIntro = useCallback((options?: { fromPopState?: boolean }) => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setWelcomeCompleted(false);
-    requestAnimationFrame(() => ScrollTrigger.refresh());
-    if (!options?.fromPopState) {
-      try {
-        history.pushState({ view: 'welcome', target: '#welcome-gate' }, '', '#welcome-gate');
-      } catch {
-        // ignore
-      }
+  const handleReplayIntro = useCallback(() => {
+    try {
+      sessionStorage.removeItem('gmkxcode_welcome_completed');
+    } catch {
+      // Ignore storage errors
     }
-    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+
+    setWelcomeCompleted(false);
+    setMode('developer');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  // History API + Enter Key Shortcut
-  useEffect(() => {
-    try {
-      if (!history.state || !history.state.view) {
-        history.replaceState(
-          {
-            view: welcomeCompleted ? 'portfolio' : 'welcome',
-            target: welcomeCompleted ? window.location.hash || '#hero' : '#welcome-gate',
-          },
-          '',
-          window.location.href
-        );
-      }
-    } catch {
-      // ignore
-    }
-
-    const handlePopState = (e: PopStateEvent) => {
-      const state = e.state as { view?: string; target?: string } | null;
-      if (state?.view === 'welcome') {
-        replayWelcomeIntro({ fromPopState: true });
-      } else if (state?.view === 'portfolio') {
-        enterPortfolio(state.target || '#hero', { fromPopState: true, instant: true });
-      }
-    };
-
-    const handleEnterKey = (e: KeyboardEvent) => {
-      if (
-        e.key === 'Enter' &&
-        !welcomeCompleted &&
-        window.scrollY < 140 &&
-        document.activeElement === document.body
-      ) {
-        e.preventDefault();
-        enterPortfolio('#hero');
-      }
-    };
-
-    window.addEventListener('popstate', handlePopState);
-    document.addEventListener('keydown', handleEnterKey);
-    return () => {
-      window.removeEventListener('popstate', handlePopState);
-      document.removeEventListener('keydown', handleEnterKey);
-    };
-  }, [welcomeCompleted, enterPortfolio, replayWelcomeIntro]);
-
-  const handleInspectProject = (projectId: string) => {
-    const found = PROJECTS.find((p) => p.id === projectId) || null;
-    setActiveProject(found);
-  };
-
-  const handleOpenContact = (projectTitle: string | null = null) => {
-    setContactProjectTitle(projectTitle);
-    setContactOpen(true);
-  };
-
-  const handleOpenResume = () => {
-    setPreviewTarget({ kind: 'resume' });
-  };
-
-  const handleOpenCertificate = (cert: CertificateItem) => {
-    setPreviewTarget({ kind: 'certificate', cert });
-  };
-
-  const handleOpenLocalUpload = (upload: LocalCertificateUpload) => {
-    setPreviewTarget({ kind: 'local', upload });
-  };
+  const handleSwitchMode = useCallback((nextMode: ExperienceMode) => {
+    setMode(nextMode);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
   return (
-    <>
-      <KineticChrome warpActive={warpActive} />
-
-      <div className="min-h-screen relative bg-grid-matrix">
+    <div className="min-h-screen bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary overflow-x-hidden bg-grid-matrix">
+      {/* Welcome Gate */}
+      {!welcomeCompleted && !showBoot && (
         <WelcomeGate
-          visible={!welcomeCompleted}
-          onEnterPortfolio={(target) => enterPortfolio(target)}
-          onOpenResume={handleOpenResume}
+          onEnter={handleEnterPortfolio}
+          onOpenResume={() => setPreviewPayload({ kind: 'resume' })}
         />
+      )}
 
-        <HeaderNav
-          onOpenContact={() => handleOpenContact(null)}
-          onReplayIntro={() => replayWelcomeIntro()}
-        />
+      {/* Boot Sequence Overlay */}
+      {showBoot && <BootSequenceOverlay onComplete={finishBootAndEnter} />}
 
-        <main className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin">
-          <HeroSection onOpenContact={() => handleOpenContact(null)} />
-          <ProjectsSection onInspectProject={handleInspectProject} />
-          <StackSection />
-          <SkillsSection />
-          <JourneySection />
-          <CertificationsSection
-            onOpenCertificate={handleOpenCertificate}
-            onOpenLocalUpload={handleOpenLocalUpload}
-          />
-          <ResumeSection onOpenResume={handleOpenResume} />
-          <ContactSection onSuccess={() => setSuccessOpen(true)} />
-        </main>
+      {/* Main Experience Modes */}
+      {welcomeCompleted && (
+        <>
+          {mode === 'developer' && (
+            <>
+              <HeaderNav
+                activeSection={activeSection}
+                currentMode={mode}
+                onOpenContact={() => {
+                  setContactTopic(undefined);
+                  setContactOpen(true);
+                }}
+                onReplayIntro={handleReplayIntro}
+                onSwitchMode={handleSwitchMode}
+              />
 
-        {/* Footer */}
-        <footer className="border-t border-outline-variant/60 py-8 px-gutter-lg md:px-page-margin">
-          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-              <span className="font-headline text-title-lg text-on-surface">GMKXCODE</span>
-              <span className="font-label text-label-sm text-outline">// KHXN</span>
-            </div>
-            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-              <p className="font-label text-label-sm text-outline">
-                Python Full Stack • AI &amp; Automation • Built for 60fps Fluidity
-              </p>
-              <button
-                type="button"
-                id="replay-intro-btn"
-                onClick={() => replayWelcomeIntro()}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant hover:border-primary text-on-surface-variant hover:text-primary font-label text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              <Suspense
+                fallback={<div className="min-h-screen bg-background" />}
               >
-                <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-                  replay
-                </span>
-                <span>Replay Intro</span>
-              </button>
-            </div>
-          </div>
-        </footer>
-      </div>
+                <MainPortfolio
+                  onSelectProject={(proj) => setSelectedProject(proj)}
+                  onOpenPreview={(payload) => setPreviewPayload(payload)}
+                  onOpenContact={(topic) => {
+                    setContactTopic(topic);
+                    setContactOpen(true);
+                  }}
+                  onTriggerSuccess={() => setSuccessOpen(true)}
+                  onReplayIntro={handleReplayIntro}
+                  onNotifyAchievement={notifyAchievement}
+                />
+              </Suspense>
+            </>
+          )}
 
-      {/* Modals */}
+          {mode === 'recruiter' && (
+            <Suspense
+              fallback={<div className="min-h-screen bg-background" />}
+            >
+              <RecruiterMode
+                onBackToPortfolio={() => handleSwitchMode('developer')}
+                onOpenLab={() => handleSwitchMode('lab')}
+                onSelectProject={(proj) => setSelectedProject(proj)}
+                onOpenPreview={(payload) => setPreviewPayload(payload)}
+                onOpenContact={(topic) => {
+                  setContactTopic(topic);
+                  setContactOpen(true);
+                }}
+              />
+            </Suspense>
+          )}
+
+          {mode === 'lab' && (
+            <Suspense
+              fallback={<div className="min-h-screen bg-background" />}
+            >
+              <ProjectLab
+                initialProjectId={labInitialProjectId}
+                onBackToDeveloper={() => handleSwitchMode('developer')}
+                onOpenRecruiter={() => handleSwitchMode('recruiter')}
+                onSelectProject={(proj) => setSelectedProject(proj)}
+                onNotifyAchievement={notifyAchievement}
+              />
+            </Suspense>
+          )}
+
+          {/* Persistent Floating Mode Dock, Terminal & AI Center Trigger */}
+          <FloatingCommandCenter
+            currentMode={mode}
+            onSwitchMode={handleSwitchMode}
+            onOpenAiCenter={(tab) => {
+              setAiTab(tab || 'chat');
+              setAiEverOpened(true);
+              setAiOpen(true);
+            }}
+            onOpenContact={() => {
+              setContactTopic(undefined);
+              setContactOpen(true);
+            }}
+            achievementToast={achievementToast}
+            onDismissToast={() => setAchievementToast(null)}
+          />
+        </>
+      )}
+
+      {/* Global Modals */}
       <ProjectModal
-        project={activeProject}
-        onClose={() => setActiveProject(null)}
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
         onDiscussProject={(title) => {
-          setActiveProject(null);
-          handleOpenContact(title);
+          setContactTopic(title);
+          setContactOpen(true);
+        }}
+        onOpenInLab={(projectId) => {
+          setLabInitialProjectId(projectId);
+          setWelcomeCompleted(true);
+          handleSwitchMode('lab');
         }}
       />
 
-      <CertificateModal target={previewTarget} onClose={() => setPreviewTarget(null)} />
+      <PreviewModal
+        payload={previewPayload}
+        onClose={() => setPreviewPayload(null)}
+      />
 
       <ContactModal
         open={contactOpen}
-        initialProjectTitle={contactProjectTitle}
+        initialTopic={contactTopic}
         onClose={() => setContactOpen(false)}
         onSuccess={() => setSuccessOpen(true)}
       />
 
-      <SuccessModal open={successOpen} onClose={() => setSuccessOpen(false)} />
-    </>
+      <SuccessConfirmationModal
+        open={successOpen}
+        onClose={() => setSuccessOpen(false)}
+      />
+
+      {/* AI Intelligence Center - loaded only when first opened */}
+      {aiEverOpened && (
+        <Suspense
+          fallback={
+            <div className="fixed inset-0 z-[100] grid place-items-center bg-black/70 text-white">
+              Loading AI Intelligence Center...
+            </div>
+          }
+        >
+          <AiIntelligenceCenter
+            open={aiOpen}
+            initialTab={aiTab}
+            onClose={() => setAiOpen(false)}
+            onNotifyAchievement={notifyAchievement}
+          />
+        </Suspense>
+      )}
+    </div>
   );
 }

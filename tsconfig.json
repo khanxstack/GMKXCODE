@@ -1,15 +1,11 @@
-{
+﻿{
   "compilerOptions": {
     "target": "ES2022",
     "experimentalDecorators": true,
     "useDefineForClassFields": false,
     "module": "ESNext",
     "types": ["vite/client"],
-    "lib": [
-      "ES2022",
-      "DOM",
-      "DOM.Iterable"
-    ],
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "skipLibCheck": true,
     "moduleResolution": "bundler",
     "isolatedModules": true,
@@ -17,12 +13,27 @@
     "allowJs": true,
     "jsx": "react-jsx",
     "paths": {
-      "@/*": [
-        "./*"
-      ]
+      "@/*": ["./*"]
     },
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "exclude": ["dist"]
+  "include": [
+    "src/App.tsx",
+    "src/main.tsx",
+    "src/components/AiIntelligenceCenter.tsx",
+    "src/components/FloatingCommandCenter.tsx",
+    "src/components/HeaderNav.tsx",
+    "src/components/Hero3DCanvas.tsx",
+    "src/components/MainPortfolio.tsx",
+    "src/components/PortfolioModals.tsx",
+    "src/components/ProjectImage.tsx",
+    "src/components/ProjectLab.tsx",
+    "src/components/RecruiterMode.tsx",
+    "src/components/WelcomeGate.tsx",
+    "src/data/portfolioData.ts",
+    "src/utils/audioSynth.ts",
+    "src/utils/qrCode.ts"
+  ],
+  "exclude": ["dist", "node_modules"]
 }
