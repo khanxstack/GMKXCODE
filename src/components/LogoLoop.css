@@ -1,0 +1,99 @@
+@keyframes gmkxIconFloat {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.gmkx-logoloop {
+  position: relative;
+  width: 100%;
+  padding: 20px 8px 10px;
+  display: flex;
+  justify-content: center;
+}
+
+.gmkx-logoloop-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gmkx-logoloop-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  animation: gmkxIconFloat var(--ll-dur, 4.4s) ease-in-out infinite;
+  animation-delay: var(--ll-delay, 0s);
+}
+
+.gmkx-logoloop[data-paused="true"] .gmkx-logoloop-item {
+  animation-play-state: paused;
+}
+
+.gmkx-logoloop-link {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #C0C0C0;
+  text-decoration: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+  padding: 8px;
+}
+
+.gmkx-logoloop-link:hover,
+.gmkx-logoloop-link:focus-visible {
+  color: var(--ll-hover-color, #FFFFFF);
+  transform: scale(var(--ll-scale, 1.18));
+  outline: none;
+}
+
+.gmkx-logoloop-link:focus-visible {
+  outline: 1.5px solid #E5E4E2;
+  outline-offset: 6px;
+  border-radius: 10px;
+}
+
+.gmkx-logoloop-label {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #E5E4E2;
+  opacity: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.gmkx-logoloop-link:hover .gmkx-logoloop-label,
+.gmkx-logoloop-link:focus-visible .gmkx-logoloop-label {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gmkx-logoloop-item {
+    animation: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .gmkx-logoloop-list {
+    gap: 20px !important;
+  }
+}

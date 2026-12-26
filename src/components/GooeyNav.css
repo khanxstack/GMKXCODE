@@ -1,0 +1,57 @@
+.gmkx-gooey-nav {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+}
+
+.gmkx-gooey-canvas {
+  position: absolute;
+  inset: -26px;
+  width: calc(100% + 52px);
+  height: calc(100% + 52px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gmkx-gooey-btn {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.25s ease, transform 0.2s ease;
+}
+
+.gmkx-gooey-btn:focus-visible {
+  outline: 1.5px solid #E5E4E2;
+  outline-offset: 2px;
+}
+
+.gmkx-gooey-pill-fallback {
+  position: absolute;
+  z-index: 0;
+  border-radius: 999px;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), width 0.36s cubic-bezier(0.22, 1, 0.36, 1), height 0.36s ease;
+  pointer-events: none;
+}
+
+@media (max-width: 520px) {
+  .gmkx-gooey-btn {
+    padding: 8px 14px;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+  }
+}

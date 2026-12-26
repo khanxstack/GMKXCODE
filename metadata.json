@@ -1,6 +1,6 @@
 {
-  "name": "GMKXCODE — Kinetic Portfolio",
-  "description": "Official interactive portfolio of Ghulam Mohammed Khan Asim (GMKXCODE) — Python Developer, Network & Security Engineer, featuring Developer Command Center, Recruiter Dashboard, Project Lab, and AI Intelligence Center.",
+  "name": "GMKXCODE Portfolio",
+  "description": "Interactive 3D welcome experience and obsidian liquid-silver portfolio for Ghulam Mohammed Khan Asim — Python Developer, Network & Security Engineer.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

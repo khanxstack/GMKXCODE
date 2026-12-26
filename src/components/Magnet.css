@@ -1,0 +1,22 @@
+.gmkx-magnet-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gmkx-magnet-inner {
+  display: inline-flex;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+.hero-magnet-inner {
+  display: inline-flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gmkx-magnet-inner {
+    transform: none !important;
+  }
+}

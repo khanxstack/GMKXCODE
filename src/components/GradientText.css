@@ -1,0 +1,19 @@
+.gmkx-gradient-text {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  background-repeat: repeat-x;
+  will-change: background-position;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gmkx-gradient-text {
+    background-position: 50% 50% !important;
+  }
+}

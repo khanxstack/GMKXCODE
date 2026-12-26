@@ -1,0 +1,147 @@
+.manifesto-carousel {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.gmkx-flex-carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  outline: none;
+  touch-action: pan-y;
+}
+
+.gmkx-fc-viewport {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.gmkx-fc-viewport:active {
+  cursor: grabbing;
+}
+
+.gmkx-fc-gl-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gmkx-fc-track {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  will-change: transform;
+  padding-inline: 12vw;
+}
+
+.gmkx-fc-card {
+  position: relative;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border: 1px solid rgba(229, 228, 226, 0.14);
+  background: #090a0d;
+  cursor: pointer;
+  transition:
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 520ms ease,
+    border-color 360ms ease,
+    opacity 420ms ease;
+  box-shadow: 0 24px 60px -22px rgba(0, 0, 0, 0.94);
+}
+
+.gmkx-fc-card[data-focused='true'] {
+  border-color: rgba(229, 228, 226, 0.45);
+  box-shadow: 0 34px 86px -20px rgba(0, 0, 0, 0.98);
+  z-index: 5;
+}
+
+.gmkx-fc-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.gmkx-fc-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(5, 5, 7, 0.88) 100%);
+  pointer-events: none;
+}
+
+.gmkx-fc-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  pointer-events: none;
+}
+
+.gmkx-fc-title {
+  font-family: var(--font-headline, 'Radio Canada Big', sans-serif);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #f5f5f5;
+}
+
+.gmkx-fc-subtitle {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c0c0c0;
+}
+
+.gmkx-fc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 8px;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #92949a;
+}
+
+.gmkx-fc-hint {
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+@media (max-width: 767px) {
+  .manifesto-carousel {
+    height: 360px;
+  }
+  .gmkx-fc-track {
+    padding-inline: 10vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gmkx-fc-card {
+    transition: none !important;
+  }
+}

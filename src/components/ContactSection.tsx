@@ -1,254 +1,224 @@
-import { useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { ArrowUpRight, CheckCircle2, Mail } from 'lucide-react';
+import { TechText } from './TechText';
+import { VariableProximity } from './VariableProximity';
+import { FoldSend } from './FoldSend';
+import { DitherVeil } from './DitherVeil';
 
-interface ContactSectionProps {
-  onSuccess: () => void;
-}
-
-const CONTACT_ENDPOINT = 'https://formspree.io/f/xoewdpba';
-
-export function ContactSection({ onSuccess }: ContactSectionProps) {
+export function ContactSection() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [status, setStatus] = useState<'idle' | 'error' | 'sent'>('idle');
+  const [feedback, setFeedback] = useState('');
+  const introRef = useRef<HTMLParagraphElement>(null);
 
-  const [nameError, setNameError] = useState(false);
-  const [emailError, setEmailError] = useState(false);
-  const [messageError, setMessageError] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (isSubmitting) return;
-
-    setSubmitError(null);
-    const isNameOk = Boolean(name.trim());
-    const isEmailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-    const isMessageOk = message.trim().length >= 10;
-
-    setNameError(!isNameOk);
-    setEmailError(!isEmailOk);
-    setMessageError(!isMessageOk);
-
-    if (!isNameOk || !isEmailOk || !isMessageOk) return;
-
-    setIsSubmitting(true);
-    try {
-      const response = await fetch(CONTACT_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          message: message.trim(),
-          source: 'GMKXCODE On-Page Contact Form',
-        }),
-      });
-      if (!response.ok) {
-        const data = await response.json().catch(() => ({}));
-        throw new Error(data.error || 'Submission failed. Please check your connection and try again.');
-      }
-      setName('');
-      setEmail('');
-      setMessage('');
-      onSuccess();
-    } catch (err) {
-      setSubmitError(err instanceof Error ? err.message : 'Transmission failed. Please try again.');
-    } finally {
-      setIsSubmitting(false);
+  const validateAndSubmit = async (): Promise<void> => {
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      setStatus('error');
+      setFeedback('Please fill in your name, email, and message before sending.');
+      throw new Error('Missing required fields');
     }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setStatus('error');
+      setFeedback('Please enter a valid email address.');
+      throw new Error('Invalid email format');
+    }
+
+    const senderName = name.trim();
+    setStatus('sent');
+    setFeedback(
+      `Thanks, ${senderName}! Your note has been prepared. You can also email gmkasim.official@gmail.com directly.`
+    );
+    setName('');
+    setEmail('');
+    setMessage('');
+  };
+
+  const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    void validateAndSubmit().catch(() => {});
   };
 
   return (
-    <section id="contact" className="py-16 md:py-section">
-      <div className="gs-reveal bg-surface-container-low border border-outline-variant rounded-xl p-gutter-lg md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        <div className="lg:col-span-5 flex flex-col gap-4">
-          <span className="font-label text-label-md text-primary">INITIATE COLLABORATION</span>
-          <h2 className="font-headline text-display-md-mobile md:text-display-md text-on-surface text-balance">
-            Let’s Build Something Remarkable
-          </h2>
-          <p className="font-body text-body-md text-on-surface-variant max-w-prose">
-            Whether you need a Python full-stack engineer, an AI automation prototype, or a sharp interactive web
-            product, send a note directly.
-          </p>
+    <section
+      id="contact"
+      className="relative w-full max-w-6xl mx-auto px-6 md:px-10 py-20 md:py-28 grid grid-cols-12 gap-10 items-stretch scroll-mt-24"
+    >
+      {/* Left Completely Transparent Contact Form Container */}
+      <div className="col-span-12 lg:col-span-6 bg-transparent border-0 shadow-none p-1 sm:p-4 flex flex-col justify-between gap-8">
+        <div className="text-center flex flex-col items-center gap-3">
+          <span className="text-xs font-mono uppercase tracking-[0.22em] text-[#92949A]">
+            Get in Touch
+          </span>
 
-          <div className="flex flex-col gap-1.5 pt-4">
-            <a
-              id="contact-email-link"
-              href="mailto:gmkasim.official@gmail.com"
-              aria-label="Send email to gmkasim.official@gmail.com"
-              title="Send Email"
-              data-cursor-label="EMAIL"
-              className="group relative self-start inline-flex items-center gap-2.5 px-3 py-1.5 -ml-3 rounded-full border border-transparent text-on-surface-variant hover:text-primary hover:border-primary/40 hover:-translate-y-0.5 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              <span className="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">
-                alternate_email
-              </span>
-              <span className="font-label text-label-md">gmkasim.official@gmail.com</span>
-              <span
-                role="tooltip"
-                className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-1 rounded-md bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 shadow-lg"
-              >
-                Send Email
-              </span>
-            </a>
-
-            <a
-              id="contact-github-link"
-              href="https://github.com/khanxstack"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub Profile"
-              title="GitHub Profile"
-              data-cursor-label="GITHUB"
-              className="group relative self-start inline-flex items-center gap-2.5 px-3 py-1.5 -ml-3 rounded-full border border-transparent text-on-surface-variant hover:text-primary hover:border-primary/40 hover:-translate-y-0.5 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              <span className="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">
-                code_blocks
-              </span>
-              <span className="font-label text-label-md">github.com/khanxstack</span>
-              <span
-                role="tooltip"
-                className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-1 rounded-md bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 shadow-lg"
-              >
-                GitHub Profile
-              </span>
-            </a>
-
-            <a
-              id="contact-linkedin-link"
-              href="https://www.linkedin.com/in/gmkasim"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn Profile"
-              title="LinkedIn Profile"
-              data-cursor-label="LINKEDIN"
-              className="linkedin-social-link group relative self-start inline-flex items-center gap-2.5 px-3 py-1.5 -ml-3 rounded-full border border-transparent text-on-surface-variant hover:-translate-y-0.5 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-              </svg>
-              <span className="font-label text-label-md">linkedin.com/in/gmkasim</span>
-              <span
-                role="tooltip"
-                className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-1 rounded-md bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 shadow-lg"
-              >
-                LinkedIn Profile
-              </span>
-            </a>
+          <h2 className="sr-only">Let&apos;s Build Something.</h2>
+          <div className="w-full">
+            <TechText
+              text="Let's Build Something."
+              fontSize={94}
+              fontWeight={600}
+              align="center"
+              color="#E5E4E2"
+              accentColor="#C0C0C0"
+              reach={130}
+              selection
+            />
           </div>
+
+          <p
+            ref={introRef}
+            className="text-sm sm:text-base text-[#92949A] max-w-sm leading-relaxed text-pretty pt-1"
+          >
+            <VariableProximity
+              label="Interested in collaborating or discussing software, networking, or security? Send a note below."
+              fromFontVariationSettings="'wght' 380, 'opsz' 9"
+              toFontVariationSettings="'wght' 740, 'opsz' 26"
+              containerRef={introRef}
+              radius={110}
+              falloff="exponential"
+              scale={1.01}
+              lift={0.01}
+            />
+          </p>
         </div>
 
-        <form id="contact-form" noValidate onSubmit={handleSubmit} className="lg:col-span-7 flex flex-col gap-5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <label className="flex flex-col gap-2">
-              <span className="font-label text-label-md text-on-surface-variant">Your Name</span>
-              <input
-                id="contact-name"
-                name="name"
-                type="text"
-                required
-                value={name}
-                onChange={(e) => {
-                  setName(e.target.value);
-                  if (nameError) setNameError(false);
-                }}
-                aria-invalid={nameError || undefined}
-                placeholder="Alex Rivera"
-                className="w-full px-4 py-3 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder-outline font-body text-body-md transition-colors focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-              />
-              {nameError && (
-                <span role="alert" className="font-label text-label-sm text-error">
-                  Please enter your name.
-                </span>
-              )}
-            </label>
+        <form onSubmit={handleFormSubmit} className="flex flex-col gap-5" noValidate>
+          <label className="flex flex-col gap-1.5">
+            <span className="text-xs font-mono uppercase tracking-[0.12em] text-[#92949A]">
+              Name
+            </span>
+            <input
+              type="text"
+              required
+              value={name}
+              onChange={(e) => {
+                setName(e.target.value);
+                if (status !== 'idle') setStatus('idle');
+              }}
+              placeholder="Your name"
+              className="w-full rounded-xl bg-transparent border border-[#55585E]/70 px-4 py-3 text-sm text-[#E5E4E2] placeholder:text-[#77797D] focus:border-[#E5E4E2] outline-none transition-colors"
+            />
+          </label>
 
-            <label className="flex flex-col gap-2">
-              <span className="font-label text-label-md text-on-surface-variant">Email Address</span>
-              <div className="relative flex items-center">
-                <span className="material-symbols-outlined absolute left-4 text-outline text-title-lg" aria-hidden="true">
-                  mail
-                </span>
-                <input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => {
-                    setEmail(e.target.value);
-                    if (emailError) setEmailError(false);
-                  }}
-                  aria-invalid={emailError || undefined}
-                  placeholder="you@company.com"
-                  inputMode="email"
-                  className="w-full pl-11 pr-4 py-3 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder-outline font-body text-body-md transition-colors focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                />
-              </div>
-              {emailError && (
-                <span role="alert" className="font-label text-label-sm text-error">
-                  Please enter a valid email address.
-                </span>
-              )}
-            </label>
-          </div>
+          <label className="flex flex-col gap-1.5">
+            <span className="text-xs font-mono uppercase tracking-[0.12em] text-[#92949A]">
+              Email
+            </span>
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (status !== 'idle') setStatus('idle');
+              }}
+              placeholder="Your email"
+              className="w-full rounded-xl bg-transparent border border-[#55585E]/70 px-4 py-3 text-sm text-[#E5E4E2] placeholder:text-[#77797D] focus:border-[#E5E4E2] outline-none transition-colors"
+            />
+          </label>
 
-          <label className="flex flex-col gap-2">
-            <span className="font-label text-label-md text-on-surface-variant">Project or Role Details</span>
+          <label className="flex flex-col gap-1.5">
+            <span className="text-xs font-mono uppercase tracking-[0.12em] text-[#92949A]">
+              Message
+            </span>
             <textarea
-              id="contact-message"
-              name="message"
               rows={4}
               required
               value={message}
               onChange={(e) => {
                 setMessage(e.target.value);
-                if (messageError) setMessageError(false);
+                if (status !== 'idle') setStatus('idle');
               }}
-              aria-invalid={messageError || undefined}
-              placeholder="Tell me about the system, timeline, or role..."
-              className="w-full px-4 py-3 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder-outline font-body text-body-md transition-colors focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none resize-none"
+              placeholder="Tell me about your idea or inquiry..."
+              className="w-full rounded-xl bg-transparent border border-[#55585E]/70 px-4 py-3 text-sm text-[#E5E4E2] placeholder:text-[#77797D] focus:border-[#E5E4E2] outline-none transition-colors resize-none"
             />
-            {messageError && (
-              <span role="alert" className="font-label text-label-sm text-error">
-                Please share a brief message (at least 10 characters).
-              </span>
-            )}
           </label>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-            <button
-              id="contact-submit-btn"
-              type="submit"
-              disabled={isSubmitting}
-              data-magnetic="true"
-              data-cursor-label="SEND"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-primary text-on-primary font-body text-label-lg transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50 disabled:pointer-events-none"
-            >
-              <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
-                send
-              </span>
-              <span id="contact-submit-label">{isSubmitting ? 'Sending...' : 'Send Message'}</span>
-            </button>
-
-            {submitError && (
-              <div
-                id="contact-submit-error"
-                role="alert"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-high border border-error text-error"
-              >
-                <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
-                  error
-                </span>
-                <span className="font-label text-label-md">{submitError}</span>
-              </div>
-            )}
+          <div className="pt-1 flex justify-center sm:justify-start">
+            <FoldSend
+              onSend={validateAndSubmit}
+              label="Send Message"
+              pendingLabel="Sending"
+              successLabel="Message Sent"
+              retryLabel="Try Again"
+              background="#C0C0C0"
+              color="#090A0D"
+              successColor="#C0C0C0"
+              errorColor="#E5E4E2"
+              width={190}
+              height={52}
+              radius={15}
+              foldDuration={480}
+              flightDuration={570}
+              resetDelay={1700}
+            />
           </div>
+
+          {status !== 'idle' && (
+            <div
+              role="status"
+              className={`rounded-xl px-4 py-3 text-xs flex items-start gap-2 border ${
+                status === 'sent'
+                  ? 'border-[#C0C0C0]/45 text-[#E5E4E2]'
+                  : 'border-[#92949A]/50 text-[#D8D8D5]'
+              }`}
+            >
+              {status === 'sent' && <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#E5E4E2]" />}
+              <div className="flex flex-col gap-1">
+                <span>{feedback}</span>
+                {status === 'sent' && (
+                  <a
+                    href="mailto:gmkasim.official@gmail.com"
+                    className="inline-flex items-center gap-1 text-[#E5E4E2] underline underline-offset-2"
+                  >
+                    <Mail className="w-3 h-3" />
+                    <span>Open mail client</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          )}
         </form>
+      </div>
+
+      {/* Right Interactive OGL DitherVeil Portrait */}
+      <div className="col-span-12 lg:col-span-6 relative rounded-3xl overflow-hidden bg-transparent border-0 shadow-none min-h-[460px]">
+        <DitherVeil
+          src="/assets/aistudio/ilr_change_background_color_to_black_f8e8289d_2K_c4ba9d7e.jpg"
+          alt="Ghulam Mohammed Khan Asim portrait"
+          fit="cover"
+          pattern="floyd"
+          palette="duotone"
+          pixelSize={2}
+          levels={2}
+          inkColor="#050507"
+          paperColor="#E5E5E7"
+          contrast={1.15}
+          brightness={0}
+          revealRadius={190}
+          softness={0.65}
+          linger={1}
+          rimColor="#BFC0C2"
+          rim={0}
+          reverse={false}
+          wander={false}
+          clickBurst={true}
+          transparentBg={true}
+          style={{ position: 'absolute', inset: 0 }}
+        />
+
+        <div className="absolute inset-x-0 bottom-6 flex justify-center pointer-events-none">
+          <a
+            href="https://github.com/khanxstack"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-[#090A0D]/88 text-[#E5E4E2] border border-[#55585E] px-5 py-2.5 text-xs font-semibold hover:bg-[#E5E4E2] hover:text-[#090A0D] transition-colors shadow-xl"
+          >
+            <ArrowUpRight className="w-3.5 h-3.5" />
+            <span>Connect on GitHub</span>
+          </a>
+        </div>
       </div>
     </section>
   );

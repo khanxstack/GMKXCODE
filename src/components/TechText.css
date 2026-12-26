@@ -1,0 +1,30 @@
+.gmkx-techtext-root {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gmkx-techtext-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tech-heading {
+  width: 100%;
+}
+
+.tech-heading-hero {
+  max-width: 100%;
+}
+
+.tech-heading-projects,
+.tech-heading-identity,
+.tech-heading-faq,
+.tech-heading-contact {
+  max-width: 100%;
+  margin-inline: auto;
+}

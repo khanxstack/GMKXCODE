@@ -1,0 +1,27 @@
+.gmkx-pt-root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 0;
+  vertical-align: middle;
+}
+
+.gmkx-pt-canvas {
+  display: block;
+  max-width: 100%;
+  pointer-events: none;
+}
+
+.gmkx-pt-measure {
+  visibility: hidden;
+  pointer-events: none;
+  white-space: pre;
+  line-height: 1.25;
+}
+
+.gmkx-pt-fallback {
+  display: inline;
+  color: inherit;
+}

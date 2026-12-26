@@ -1,0 +1,36 @@
+.gmkx-fold-send {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  cursor: pointer;
+  overflow: visible;
+  font-family: "Radio Canada Big", "Plus Jakarta Sans", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+  user-select: none;
+}
+
+.gmkx-fold-send:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.gmkx-fold-send:disabled {
+  cursor: default;
+}
+
+.gmkx-fold-send:focus-visible {
+  outline: 2px solid #E5E4E2;
+  outline-offset: 4px;
+}
+
+.gmkx-fold-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+}

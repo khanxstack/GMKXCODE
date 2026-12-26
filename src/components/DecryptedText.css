@@ -1,0 +1,14 @@
+.gmkxcode-decrypted-heading {
+  display: inline-block;
+  position: relative;
+  max-width: 100%;
+}
+
+.decrypted-revealed {
+  color: inherit;
+}
+
+.decrypted-encrypted {
+  color: #afafaf;
+  opacity: 0.85;
+}

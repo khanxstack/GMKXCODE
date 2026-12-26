@@ -1,0 +1,2106 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GMKXCODE — 3D Welcome Experience | Ghulam Mohammed Khan Asim</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d0ce66f454a5dbf4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#3B3B3B',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#5E5E5E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E2E2',
+        'light-on-secondary-container': '#1B1B1B',
+        'light-tertiary': '#3B3B3B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#747474',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F3F3F3',
+        'light-on-background': '#1B1B1B',
+        'light-surface': '#F9F9F9',
+        'light-surface-dim': '#DADADA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3F3',
+        'light-surface-container': '#EEEEEE',
+        'light-surface-container-high': '#E8E8E8',
+        'light-surface-container-highest': '#E2E2E2',
+        'light-on-surface': '#1B1B1B',
+        'light-surface-variant': '#E2E2E2',
+        'light-on-surface-variant': '#474747',
+        'light-outline': '#777777',
+        'light-outline-variant': '#E2E2E2',
+        'light-inverse-surface': '#1B1B1B',
+        'light-inverse-on-surface': '#F1F1F1',
+        'light-inverse-primary': '#C6C6C6',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#F5F2EB',
+        'dark-on-primary': '#080808',
+        'dark-primary-container': '#D8D8D8',
+        'dark-on-primary-container': '#080808',
+        'dark-secondary': '#A3A3A3',
+        'dark-on-secondary': '#080808',
+        'dark-secondary-container': '#202020',
+        'dark-on-secondary-container': '#F5F2EB',
+        'dark-tertiary': '#D8D8D8',
+        'dark-on-tertiary': '#080808',
+        'dark-tertiary-container': '#777777',
+        'dark-on-tertiary-container': '#070706',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#080808',
+        'dark-on-background': '#F5F2EB',
+        'dark-surface': '#080808',
+        'dark-surface-dim': '#0D0D0D',
+        'dark-surface-bright': '#2A2A2A',
+        'dark-surface-container-lowest': '#0D0D0D',
+        'dark-surface-container-low': '#111111',
+        'dark-surface-container': '#181818',
+        'dark-surface-container-high': '#202020',
+        'dark-surface-container-highest': '#282828',
+        'dark-on-surface': '#F5F2EB',
+        'dark-surface-variant': '#202020',
+        'dark-on-surface-variant': '#A3A3A3',
+        'dark-outline': '#777777',
+        'dark-outline-variant': '#2A2A2A',
+        'dark-inverse-surface': '#F5F2EB',
+        'dark-inverse-on-surface': '#080808',
+        'dark-inverse-primary': '#5E5E5E',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        '3xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Radio Canada Big"', 'sans-serif'],
+        'headline': ['"Radio Canada Big"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['136px', { lineHeight: '124px', letterSpacing: '-4px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.8px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '600' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '35px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '420ms',
+        'surface-exit': '200ms',
+        'parallax-return': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'parallax-return': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'parallax-return': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <style data-stitch-original-href="7d11b9cbcde71148===../../assets/css/galaxy-background.css">/* Galaxy Full-Screen Cosmic Background & Static Fallback */
+.galaxy-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background-color: #080808;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.galaxy-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Elegant Static Monochromatic & Celestial Starfield Fallback when WebGL is unavailable */
+.galaxy-fallback {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: #080808;
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 22%, rgba(245, 242, 235, 0.85) 50%, transparent 100%),
+    radial-gradient(1px 1px at 28% 68%, rgba(216, 216, 216, 0.65) 50%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 42% 16%, rgba(169, 185, 214, 0.75) 50%, transparent 100%),
+    radial-gradient(1px 1px at 56% 84%, rgba(163, 163, 163, 0.55) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 72% 31%, rgba(245, 242, 235, 0.8) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 86% 62%, rgba(169, 185, 214, 0.7) 50%, transparent 100%),
+    radial-gradient(1px 1px at 22% 44%, rgba(216, 216, 216, 0.5) 50%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 64% 52%, rgba(245, 242, 235, 0.75) 50%, transparent 100%),
+    radial-gradient(1px 1px at 91% 18%, rgba(163, 163, 163, 0.6) 50%, transparent 100%),
+    radial-gradient(circle at 50% 48%, rgba(169, 185, 214, 0.05) 0%, rgba(8, 8, 8, 0.92) 55%, #080808 100%);
+  background-size: 320px 320px, 420px 420px, 510px 510px, 380px 380px, 460px 460px, 390px 390px, 290px 290px, 480px 480px, 350px 350px, 100% 100%;
+}
+
+/* Subtle local contrast halo behind hero typography so "Hello, You!" stays crisp */
+.hero-readability-scrim {
+  position: relative;
+}
+
+.hero-readability-scrim::before {
+  content: "";
+  position: absolute;
+  inset: -56px -72px;
+  background: radial-gradient(ellipse at center, rgba(8, 8, 8, 0.72) 0%, rgba(8, 8, 8, 0.42) 48%, rgba(8, 8, 8, 0.14) 72%, transparent 86%);
+  pointer-events: none;
+  z-index: -1;
+}
+</style>
+  <style>
+    :root {
+      --bg-void: #080808;
+      --bg-studio: #0D0D0D;
+      --ivory: #F5F2EB;
+      --silver: #D8D8D8;
+      --muted: #A3A3A3;
+      --hairline: rgba(255, 255, 255, 0.12);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--ivory);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-void);
+      color: var(--ivory);
+      overflow-x: hidden;
+    }
+
+    @media (pointer: fine) {
+      body.custom-cursor-active,
+      body.custom-cursor-active a,
+      body.custom-cursor-active button {
+        cursor: none;
+      }
+    }
+
+    .studio-atmosphere {
+      background-color: #080808;
+      background-image:
+        radial-gradient(circle at 50% 35%, rgba(245, 242, 235, 0.05) 0%, rgba(13, 13, 13, 0.65) 44%, #080808 80%),
+        radial-gradient(circle at 16% 18%, rgba(216, 216, 216, 0.03) 0%, transparent 45%),
+        radial-gradient(circle at 84% 82%, rgba(216, 216, 216, 0.025) 0%, transparent 45%);
+    }
+
+    /* Thin Page Progress Bar */
+    .page-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, rgba(245, 242, 235, 0.35), #F5F2EB);
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    /* Custom Desktop Cursor */
+    .custom-cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: #F5F2EB;
+      pointer-events: none;
+      z-index: 70;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 200ms ease;
+    }
+
+    .custom-cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 1px solid rgba(245, 242, 235, 0.45);
+      pointer-events: none;
+      z-index: 69;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1), height 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, background-color 220ms ease, opacity 200ms ease;
+    }
+
+    .custom-cursor-ring.is-hovering {
+      width: 52px;
+      height: 52px;
+      border-color: rgba(245, 242, 235, 0.85);
+      background-color: rgba(245, 242, 235, 0.06);
+    }
+
+    /* SplitText Character Mask & 3D Flip + Lift Hover */
+    .split-char-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      perspective: 800px;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.08em;
+    }
+
+    .split-char {
+      display: inline-block;
+      transform-origin: 50% 50% -22px;
+      will-change: transform, opacity;
+      transition: color 200ms ease;
+      cursor: default;
+    }
+
+    #hello-heading.is-revealed .split-char {
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+    }
+
+    .split-char:hover {
+      transform: translateY(-7px) scale(1.06);
+      color: #FFFFFF;
+    }
+
+    .split-space {
+      display: inline-block;
+      width: 0.28em;
+    }
+
+    /* Dark Glass Surfaces */
+    .glass-nav {
+      background: rgba(17, 17, 17, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.85);
+    }
+
+    .glass-card-3d {
+      position: relative;
+      background: linear-gradient(145deg, rgba(28, 28, 28, 0.62) 0%, rgba(15, 15, 15, 0.78) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(245, 242, 235, 0.14);
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transform-style: preserve-3d;
+      transition: border-color 280ms ease, box-shadow 280ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    .glass-card-3d::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        260px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(245, 242, 235, 0.12),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 300ms ease;
+      pointer-events: none;
+    }
+
+    .glass-card-3d:hover {
+      border-color: rgba(245, 242, 235, 0.34);
+      box-shadow: 0 26px 52px -16px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(245, 242, 235, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .glass-card-3d:hover::before {
+      opacity: 1;
+    }
+
+    /* Interactive Magnetic Ivory CTA */
+    .enter-btn-3d {
+      box-shadow:
+        0 12px 32px -10px rgba(0, 0, 0, 0.88),
+        0 0 0 1px rgba(245, 242, 235, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease, background-color 220ms ease;
+      will-change: transform;
+    }
+
+    .enter-btn-3d:hover {
+      box-shadow:
+        0 20px 44px -10px rgba(245, 242, 235, 0.22),
+        0 0 0 1px rgba(245, 242, 235, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .enter-btn-3d .btn-arrow {
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .enter-btn-3d:hover .btn-arrow {
+      transform: translateX(5px);
+    }
+
+    /* Availability Pulse */
+    @keyframes availabilityPulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.9;
+      }
+      50% {
+        transform: scale(1.8);
+        opacity: 0;
+      }
+    }
+
+    .availability-ring {
+      animation: availabilityPulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    /* Scroll Indicator Line */
+    @keyframes scrollDrop {
+      0% {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+      35% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100%);
+        opacity: 0;
+      }
+    }
+
+    .scroll-line-runner {
+      animation: scrollDrop 1.9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+
+    /* Subtle Awakening Spark */
+    #awakening-spark {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #F5F2EB;
+      box-shadow: 0 0 26px 8px rgba(245, 242, 235, 0.48), 0 0 64px 18px rgba(216, 216, 216, 0.16);
+    }
+
+    :focus-visible {
+      outline: 2px solid #F5F2EB;
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .split-char,
+      .glass-card-3d,
+      .enter-btn-3d,
+      .enter-btn-3d .btn-arrow {
+        transition: none;
+      }
+      .split-char:hover {
+        transform: none;
+      }
+      .availability-ring,
+      .scroll-line-runner {
+        animation: none;
+      }
+      .custom-cursor-dot,
+      .custom-cursor-ring {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="studio-atmosphere font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
+
+  <!-- Thin Animated Page-Progress Indicator -->
+  <div id="page-progress" class="page-progress-bar" aria-hidden="true"></div>
+
+  <!-- Custom Subtle Desktop Cursor -->
+  <div id="cursor-dot" class="custom-cursor-dot hidden md:block" aria-hidden="true"></div>
+  <div id="cursor-ring" class="custom-cursor-ring hidden md:block" aria-hidden="true"></div>
+
+  <!-- Layer 2: Full-Screen Midnight Galaxy WebGL2 Background -->
+  <div id="galaxy-stage" class="galaxy-stage" aria-hidden="true">
+    <canvas id="galaxy-canvas" class="galaxy-canvas"></canvas>
+    <div id="galaxy-fallback" class="galaxy-fallback hidden"></div>
+  </div>
+
+  <!-- Layer 3: Subtle Atmospheric Three.js Environment -->
+  <div id="canvas-stage" class="fixed inset-0 pointer-events-none" style="z-index: 1;" aria-hidden="true">
+    <canvas id="studio-canvas" class="w-full h-full block"></canvas>
+  </div>
+
+  <!-- Non-WebGL Ambient Fallback -->
+  <div id="webgl-fallback" class="hidden fixed inset-0 z-0 pointer-events-none flex items-center justify-center" aria-hidden="true">
+    <div class="w-96 h-96 rounded-full border border-dark-outline-variant/60 opacity-40"></div>
+  </div>
+
+  <!-- Scene 1: Central Awakening Spark -->
+  <div id="awakening-spark" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none" aria-hidden="true"></div>
+
+  <!-- Floating Translucent Navigation Bar -->
+  <header class="fixed top-4 left-0 right-0 z-40 px-gutter-md md:px-gutter-xl pointer-events-none">
+    <nav aria-label="Welcome navigation" class="glass-nav pointer-events-auto mx-auto w-full max-w-6xl rounded-full px-gutter-md md:px-gutter-lg py-2.5 flex items-center justify-between gap-gutter-sm">
+      <!-- Left: GMKXCODE Wordmark -->
+      <a href="#hero-stage" class="inline-flex items-center gap-gutter-sm font-headline text-title-md text-dark-primary tracking-wider uppercase whitespace-nowrap">
+        <span>GMKXCODE</span>
+      </a>
+
+      <!-- Right: Availability Indicator, Sound Toggle, Skip Intro -->
+      <div class="flex items-center gap-gutter-xs sm:gap-gutter-md">
+        <!-- Animated Availability Indicator -->
+        <div class="hidden sm:inline-flex items-center gap-2 rounded-full bg-dark-surface-container/80 border border-dark-outline-variant px-3 py-1 whitespace-nowrap">
+          <span class="relative flex h-2 w-2" aria-hidden="true">
+            <span class="availability-ring absolute inline-flex h-full w-full rounded-full bg-dark-primary opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-dark-primary"></span>
+          </span>
+          <span class="font-label text-label-sm text-dark-on-surface-variant tracking-wider uppercase" data-design-text-token="label-sm">AVAILABLE</span>
+        </div>
+
+        <!-- Sound Toggle (Off by default) -->
+        <button id="sound-toggle-btn" type="button" aria-pressed="false" aria-label="Toggle ambient studio sound" class="inline-flex items-center gap-1.5 rounded-full bg-dark-surface-container/80 border border-dark-outline-variant px-2.5 sm:px-3 py-1.5 font-label text-label-sm text-dark-on-surface-variant hover:text-dark-primary hover:border-dark-primary transition-colors duration-state-change whitespace-nowrap" data-design-text-token="label-sm">
+          <svg id="sound-icon-off" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <svg id="sound-icon-on" class="hidden w-3.5 h-3.5 shrink-0 text-dark-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span id="sound-label">SOUND OFF</span>
+        </button>
+
+        <!-- Skip Intro -->
+        <button id="skip-intro-btn" type="button" class="rounded-full bg-transparent border border-dark-outline-variant px-2.5 sm:px-3.5 py-1.5 font-label text-label-sm text-dark-primary hover:bg-dark-primary hover:text-dark-on-primary transition-colors duration-state-change uppercase tracking-wider whitespace-nowrap" data-design-text-token="label-sm">
+          SKIP INTRO
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Fixed Subtle Floating Info & Scene-Progress Counter -->
+  <aside class="fixed bottom-4 left-0 right-0 z-30 px-gutter-md md:px-gutter-xl pointer-events-none hidden sm:block" aria-label="Scene status">
+    <div class="mx-auto w-full max-w-6xl flex items-center justify-between">
+      <div class="inline-flex items-center gap-2 rounded-full bg-dark-surface-container-low/75 border border-dark-outline-variant px-3 py-1 backdrop-blur-md">
+        <span class="font-label text-label-sm text-dark-on-surface-variant tracking-wider uppercase" data-design-text-token="label-sm">STUDIO // INTERACTIVE 3D</span>
+      </div>
+      <div class="inline-flex items-center gap-2 rounded-full bg-dark-surface-container-low/75 border border-dark-outline-variant px-3 py-1 backdrop-blur-md">
+        <span class="font-label text-label-sm text-dark-on-surface-variant tracking-wider uppercase" data-design-text-token="label-sm">SCENE</span>
+        <span id="scene-counter" class="font-label text-label-sm text-dark-primary tracking-wider" data-design-text-token="label-sm">01 / 03</span>
+      </div>
+    </div>
+  </aside>
+
+  <main id="welcome-root" class="relative z-20 w-full">
+
+    <!-- STAGE 01: Hero Greeting & Identity -->
+    <section id="hero-stage" data-scene="01 / 03" class="relative min-h-screen w-full overflow-hidden flex flex-col items-center justify-center px-gutter-md md:px-gutter-xl pt-24 pb-20 text-center">
+      <div class="w-full max-w-4xl flex flex-col items-center gap-gutter-lg hero-readability-scrim">
+
+        <!-- Subtle Floating Information Label -->
+        <div id="hero-eyebrow" class="inline-flex items-center gap-2 rounded-full bg-dark-surface-container-low/90 border border-dark-outline-variant px-4 py-1.5 backdrop-blur-md">
+          <span class="font-label text-label-sm text-dark-on-surface-variant tracking-widest uppercase" data-design-text-token="label-sm">DIGITAL ARCHITECTURE &amp; SECURITY</span>
+        </div>
+
+        <!-- Main Centerpiece Greeting (SplitText Flip + Lift) -->
+        <h1 id="hello-heading" aria-label="Hello, You!" class="font-headline text-display-lg-mobile md:text-display-lg text-dark-primary tracking-tight" data-design-text-token="display-lg">Hello, You!</h1>
+
+        <!-- Personal Identity & Animated Rotating Roles -->
+        <div id="identity-block" class="flex flex-col items-center gap-gutter-sm">
+          <p class="font-title text-title-md md:text-title-lg text-dark-primary tracking-wide uppercase" data-design-text-token="title-lg">
+            I&#39;M ASIM
+          </p>
+          <p class="font-body text-body-md md:text-body-lg text-dark-primary-container" data-design-text-token="body-lg">
+            Python Developer | Network &amp; Security Engineer
+          </p>
+          <div class="mt-1 inline-flex items-center gap-2 rounded-full bg-dark-surface-container/85 border border-dark-outline-variant px-4 py-1.5 backdrop-blur-md min-h-8">
+            <span class="font-label text-label-sm text-dark-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">FOCUS //</span>
+            <span id="rotating-role" class="font-label text-label-sm text-dark-primary uppercase tracking-widest" data-design-text-token="label-sm">PYTHON DEVELOPMENT</span>
+          </div>
+        </div>
+
+        <!-- Primary Magnetic CTA -->
+        <div id="enter-cta-wrap" class="pt-gutter-sm">
+          <button id="enter-portfolio-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="enter-btn-3d inline-flex items-center justify-center gap-gutter-sm rounded-full bg-dark-primary text-dark-on-primary px-gutter-xl py-gutter-md font-label text-label-lg tracking-wider uppercase">
+            <span data-design-text-token="label-lg">EXPLORE MY WORLD</span>
+            <span class="btn-arrow inline-block" aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <!-- Animated Scroll Indicator -->
+        <a id="scroll-indicator" href="#skills-stage" aria-label="Scroll to disciplines and featured projects" class="mt-gutter-md inline-flex flex-col items-center gap-2 text-dark-primary-container hover:text-dark-primary transition-colors duration-state-change">
+          <span class="font-label text-label-sm tracking-widest uppercase" data-design-text-token="label-sm">SCROLL TO DISCOVER</span>
+          <span class="relative w-px h-8 bg-dark-outline-variant overflow-hidden" aria-hidden="true">
+            <span class="scroll-line-runner absolute inset-x-0 top-0 h-4 bg-dark-primary"></span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- STAGE 02: Floating 3D Glass Skill Cards -->
+    <section id="skills-stage" data-scene="02 / 03" class="relative w-full max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm mb-gutter-lg">
+        <div>
+          <span class="font-label text-label-sm text-dark-on-surface-variant tracking-widest uppercase block mb-1" data-design-text-token="label-sm">01 / CORE DISCIPLINES</span>
+          <h2 class="font-headline text-headline-md md:text-headline-lg text-dark-primary tracking-tight" data-design-text-token="headline-lg">Engineering Capabilities</h2>
+        </div>
+        <span class="font-label text-label-sm text-dark-on-surface-variant tracking-wider uppercase" data-design-text-token="label-sm">INTERACTIVE 3D GLASS MODULES</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <!-- Card 01 -->
+        <article class="glass-card-3d tilt-card rounded-card p-gutter-lg flex flex-col justify-between gap-gutter-lg" tabindex="0">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-dark-on-surface-variant tracking-widest" data-design-text-token="label-sm">01</span>
+            <svg class="w-5 h-5 text-dark-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-title text-title-md text-dark-primary tracking-wide uppercase mb-1.5" data-design-text-token="title-md">PYTHON DEVELOPMENT</h3>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Automation pipelines, backend APIs, and resilient systems engineering.</p>
+          </div>
+        </article>
+
+        <!-- Card 02 -->
+        <article class="glass-card-3d tilt-card rounded-card p-gutter-lg flex flex-col justify-between gap-gutter-lg" tabindex="0">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-dark-on-surface-variant tracking-widest" data-design-text-token="label-sm">02</span>
+            <svg class="w-5 h-5 text-dark-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="5" r="2.5"></circle>
+              <circle cx="5" cy="19" r="2.5"></circle>
+              <circle cx="19" cy="19" r="2.5"></circle>
+              <line x1="10.8" y1="7.2" x2="6.2" y2="16.8"></line>
+              <line x1="13.2" y1="7.2" x2="17.8" y2="16.8"></line>
+              <line x1="7.5" y1="19" x2="16.5" y2="19"></line>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-title text-title-md text-dark-primary tracking-wide uppercase mb-1.5" data-design-text-token="title-md">NETWORKING</h3>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Routing topology, packet diagnostics, and low-latency infrastructure.</p>
+          </div>
+        </article>
+
+        <!-- Card 03 -->
+        <article class="glass-card-3d tilt-card rounded-card p-gutter-lg flex flex-col justify-between gap-gutter-lg" tabindex="0">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-dark-on-surface-variant tracking-widest" data-design-text-token="label-sm">03</span>
+            <svg class="w-5 h-5 text-dark-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-title text-title-md text-dark-primary tracking-wide uppercase mb-1.5" data-design-text-token="title-md">CYBERSECURITY</h3>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Threat hardening, defensive auditing, and zero-trust architecture.</p>
+          </div>
+        </article>
+
+        <!-- Card 04 -->
+        <article class="glass-card-3d tilt-card rounded-card p-gutter-lg flex flex-col justify-between gap-gutter-lg" tabindex="0">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-dark-on-surface-variant tracking-widest" data-design-text-token="label-sm">04</span>
+            <svg class="w-5 h-5 text-dark-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-title text-title-md text-dark-primary tracking-wide uppercase mb-1.5" data-design-text-token="title-md">ARTIFICIAL INTELLIGENCE</h3>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Applied machine learning, intelligent agents, and predictive tooling.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- STAGE 03: Floating Project Preview Panels -->
+    <section id="projects-stage" data-scene="03 / 03" class="relative w-full max-w-6xl mx-auto px-gutter-md md:px-gutter-xl pt-gutter-lg pb-28">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm mb-gutter-lg">
+        <div>
+          <span class="font-label text-label-sm text-dark-on-surface-variant tracking-widest uppercase block mb-1" data-design-text-token="label-sm">02 / FEATURED SYSTEMS</span>
+          <h2 class="font-headline text-headline-md md:text-headline-lg text-dark-primary tracking-tight" data-design-text-token="headline-lg">Live Project Previews</h2>
+        </div>
+        <span class="font-label text-label-sm text-dark-on-surface-variant tracking-wider uppercase" data-design-text-token="label-sm">CLICK TO LAUNCH LIVE BUILD</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+        <!-- Project Panel 1: TASKFLOW -->
+        <a href="https://khanxstack.github.io/taskflow-productivity-dashboard/" target="_blank" rel="noopener noreferrer" class="glass-card-3d tilt-card group rounded-card p-gutter-md flex flex-col gap-gutter-md">
+          <div class="relative w-full aspect-video rounded-media overflow-hidden bg-dark-surface-container border border-dark-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0k1PmYNM7xFczPEgXsDgVOJMhagyxdyMKIXj77pukkXUuqRpZ0E7bdBGFoDcYaUlEfskNY8SaGNl_XAjJ9TJKUz7yK8gIhx6aohfoz2iFqHyCd82etpgN9MP2zlAUyoFTnQlovmRwG_yfo9BA2S7ONI-EQpd-dksUFU1kix8ffsmYflU2V9gsYMJioTNlzNViMI9xiQnW8_wN2MR5rNfTkHClPxuZSGSO9sxXCOTJb4KMs4XdIIhgiTZn" alt="Taskflow Productivity Dashboard preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="eager" data-stitch-original-src="5029fdc675f0f69e===../../images/project_taskflow.jpg">
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm px-1">
+            <div>
+              <h3 class="font-title text-title-md text-dark-primary tracking-wide uppercase" data-design-text-token="title-md">TASKFLOW</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Productivity Dashboard</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-dark-outline-variant px-3 py-1 font-label text-label-sm text-dark-primary group-hover:bg-dark-primary group-hover:text-dark-on-primary transition-colors duration-state-change" data-design-text-token="label-sm">
+              <span>OPEN</span>
+              <span aria-hidden="true">↗</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- Project Panel 2: NOVA PULSE -->
+        <a href="https://khanxstack.github.io/nova-pulse-headphones/" target="_blank" rel="noopener noreferrer" class="glass-card-3d tilt-card group rounded-card p-gutter-md flex flex-col gap-gutter-md">
+          <div class="relative w-full aspect-video rounded-media overflow-hidden bg-dark-surface-container border border-dark-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA-6i89DF3AFsZbYEJO64VkfXdwvMUdK-364JSLZ9Eed4JV03dBci2sJbY8J3WUzIy2pixZa1tv7aZVXj8OEY-csrgfT2ikzrffD4odLCzg3KOpgOWtkFI6PUdTLIY8oULTPzb5kkGlcUijfZPtpw7xJQIlkoAm5xAN9VSCW03pLvydJNjY72agAST6RcS1idKa7eJBKMyJ6Dn6DlWy61Gikred6RBWThildbq5LovO7Xd5pQ3QfhknBw50" alt="Nova Pulse Headphones Experience preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="eager" data-stitch-original-src="f8915f13ff91d348===../../images/project_novapulse.jpg">
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm px-1">
+            <div>
+              <h3 class="font-title text-title-md text-dark-primary tracking-wide uppercase" data-design-text-token="title-md">NOVA PULSE</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Headphones Experience</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-dark-outline-variant px-3 py-1 font-label text-label-sm text-dark-primary group-hover:bg-dark-primary group-hover:text-dark-on-primary transition-colors duration-state-change" data-design-text-token="label-sm">
+              <span>OPEN</span>
+              <span aria-hidden="true">↗</span>
+            </span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <script data-stitch-original-src="10651f8068f5ae91===../../assets/js/galaxy-background.js">/**
+ * GMKXCODE — Midnight Galaxy WebGL2 Background Engine
+ * Vanilla JS & GLSL adaptation of the React Bits Galaxy starfield.
+ */
+(function (global) {
+  'use strict';
+
+  function hexToRgbNorm(hex) {
+    const clean = String(hex || '#F5F2EB').replace('#', '');
+    const n = parseInt(clean, 16);
+    if (Number.isNaN(n)) return [0.96, 0.95, 0.92];
+    return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+  }
+
+  function createGalaxyBackground(canvasEl, stageEl, fallbackEl, opts) {
+    const isMobile = window.innerWidth < 768;
+    const isTablet = window.innerWidth >= 768 && window.innerWidth < 1024;
+    const reducedMotion = Boolean(
+      opts && typeof opts.reducedMotion === 'boolean'
+        ? opts.reducedMotion
+        : (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    );
+
+    const cfg = Object.assign({
+      starColors: ['#F5F2EB', '#D8D8D8', '#A3A3A3', '#A9B9D6'],
+      density: isMobile ? 0.85 : 1.05,
+      glowIntensity: 0.32,
+      starSize: 0.95,
+      flareIntensity: 0.75,
+      twinkleIntensity: 0.3,
+      starSpeed: 0.38,
+      speed: 0.8,
+      rotationSpeed: 0.035,
+      layers: isMobile ? 3 : (isTablet ? 4 : 5),
+      direction: 'forward',
+      mouseInteraction: true,
+      mouseRepulsion: true,
+      repulsionStrength: 1.4,
+      autoCenterRepulsion: 0,
+      clickWarp: true,
+      intro: true,
+      focal: [0.5, 0.5],
+      rotation: [1, 0],
+      transparent: true,
+      backgroundColor: '#080808',
+      lightMode: false,
+      opacity: 0.9,
+      disableAnimation: false,
+      dpr: isMobile ? 1.5 : (isTablet ? 1.5 : 2),
+      spotlightEl: null,
+      spotlightFeather: 1.15,
+      spotlightMinBrightness: 0.50,
+      spotlightMinContribution: 0.62,
+      spotlightOuterBoost: 1.14
+    }, opts || {});
+
+    let gl = null;
+    let raf = null;
+    let resizeObs = null;
+    let destroyed = false;
+    let contextLost = false;
+    let paused = false;
+    let width = 1;
+    let height = 1;
+
+    let spotCenterX = 0.5;
+    let spotCenterY = 0.56;
+    let spotRadiusX = isMobile ? 0.28 : 0.24;
+    let spotRadiusY = isMobile ? 0.16 : 0.15;
+
+    let introVal = cfg.intro && !reducedMotion ? 0.0 : 1.0;
+    let exitDimVal = 1.0;
+    let simTime = reducedMotion ? 3.5 : 0.0;
+    let warpOffset = 0.0;
+    let warpVelocity = 0.0;
+    let exitWarpBoost = 0.0;
+    let lastTs = performance.now();
+
+    let targetMouseX = 0.5;
+    let targetMouseY = 0.5;
+    let smoothMouseX = 0.5;
+    let smoothMouseY = 0.5;
+    let mouseActive = 0.0;
+    let targetMouseActive = 0.0;
+
+    let quadVao = null;
+    let quadBuf = null;
+    let program = null;
+    let uniforms = {};
+
+    const VS = `#version 300 es
+      in vec2 aPos;
+      out vec2 vUv;
+      void main() {
+        vUv = aPos * 0.5 + 0.5;
+        gl_Position = vec4(aPos, 0.0, 1.0);
+      }
+    `;
+
+    const FS_GALAXY = `#version 300 es
+      precision highp float;
+
+      in vec2 vUv;
+      out vec4 fragColor;
+
+      uniform vec2 uResolution;
+      uniform float uTime;
+      uniform vec2 uFocal;
+      uniform vec2 uRotation;
+      uniform float uStarSpeed;
+      uniform float uDensity;
+      uniform float uStarSize;
+      uniform float uSpeed;
+      uniform vec2 uMouse;
+      uniform float uGlowIntensity;
+      uniform float uTwinkleIntensity;
+      uniform float uRotationSpeed;
+      uniform float uRepulsionStrength;
+      uniform float uMouseActiveFactor;
+      uniform float uAutoCenterRepulsion;
+      uniform float uFlareIntensity;
+      uniform float uLayers;
+      uniform float uIntro;
+      uniform float uWarpOffset;
+      uniform float uWarpBoost;
+      uniform float uOpacity;
+      uniform float uExitDim;
+      uniform vec3 uColor0;
+      uniform vec3 uColor1;
+      uniform vec3 uColor2;
+      uniform vec3 uColor3;
+      uniform vec2 uSpotlightCenter;
+      uniform vec2 uSpotlightRadius;
+      uniform float uSpotlightFeather;
+      uniform float uSpotlightMinBright;
+      uniform float uSpotlightMinContrib;
+      uniform float uSpotlightOuterBoost;
+
+      #define PI 3.14159265359
+
+      float Hash21(vec2 p) {
+        p = fract(p * vec2(123.34, 456.21));
+        p += dot(p, p + 45.32);
+        return fract(p.x * p.y);
+      }
+
+      mat2 Rot(float a) {
+        float s = sin(a);
+        float c = cos(a);
+        return mat2(c, -s, s, c);
+      }
+
+      float Star(vec2 uv, float flare, float twinkleSeed) {
+        float d = length(uv);
+        float core = smoothstep(0.085, 0.008, d);
+        float halo = (0.024 * (0.55 + uGlowIntensity * 2.6)) / (d + 0.011);
+        float m = (core * 1.15 + halo * 0.62) * smoothstep(0.96, 0.06, d);
+
+        if (flare > 0.01 && uFlareIntensity > 0.01) {
+          float rays = max(0.0, 1.0 - abs(uv.x * uv.y * 900.0));
+          m += rays * flare * uFlareIntensity * 0.72 * smoothstep(0.9, 0.04, d);
+          vec2 ruv = uv * Rot(PI * 0.25);
+          float diag = max(0.0, 1.0 - abs(ruv.x * ruv.y * 1300.0));
+          m += diag * flare * uFlareIntensity * 0.28 * smoothstep(0.75, 0.04, d);
+        }
+
+        float tw = 1.0 - uTwinkleIntensity * (0.5 + 0.5 * sin(uTime * (2.2 + twinkleSeed * 2.6) + twinkleSeed * 6.28318));
+        return m * tw;
+      }
+
+      vec3 PickStarColor(float seed) {
+        if (seed < 0.40) return uColor0;
+        if (seed < 0.68) return uColor1;
+        if (seed < 0.82) return uColor2;
+        return uColor3;
+      }
+
+      vec3 StarLayer(vec2 uv, float layerIdx, float spotFactor) {
+        vec3 col = vec3(0.0);
+        vec2 gv = fract(uv) - 0.5;
+        vec2 id = floor(uv);
+
+        for (int y = -1; y <= 1; y++) {
+          for (int x = -1; x <= 1; x++) {
+            vec2 offs = vec2(float(x), float(y));
+            vec2 cellId = id + offs;
+            float n = Hash21(cellId + layerIdx * 17.31);
+            float n2 = fract(n * 345.32);
+            float n3 = fract(n * 713.19);
+
+            // Smoothly reduce secondary star contribution in the central spotlight (~55-70% visible)
+            float starKeep = smoothstep(0.0, 0.42, n2 - (1.0 - spotFactor) * (1.0 - uSpotlightMinContrib) * 0.55);
+            float contribWeight = mix(uSpotlightMinContrib, 1.0, spotFactor) * mix(0.45, 1.0, starKeep);
+
+            // Offset star within cell with subtle organic drift
+            vec2 jitter = vec2(n - 0.5, n2 - 0.5) * 0.78;
+            jitter += vec2(sin(uTime * uSpeed * 0.45 + n * 6.283), cos(uTime * uSpeed * 0.4 + n2 * 6.283)) * 0.04;
+
+            vec2 starUv = gv - offs - jitter;
+            float size = (0.48 + n2 * 0.85) * uStarSize;
+            float flare = smoothstep(0.78, 1.0, n2) * step(0.55, n3) * mix(0.45, 1.0, spotFactor);
+
+            float star = Star(starUv / max(0.35, size), flare, n3);
+            vec3 starCol = PickStarColor(n3);
+
+            // Subtle brightness hierarchy
+            float brightness = mix(0.45, 1.35, n2 * n2);
+            col += star * starCol * brightness * contribWeight;
+          }
+        }
+        return col;
+      }
+
+      void main() {
+        float minDim = max(1.0, min(uResolution.x, uResolution.y));
+        vec2 focalPx = uFocal * uResolution;
+        vec2 uv = (gl_FragCoord.xy - focalPx) / minDim;
+
+        // Screen-space elliptical spotlight aligned to the actual greeting bounding box
+        vec2 screenUv = gl_FragCoord.xy / max(vec2(1.0), uResolution);
+        vec2 spotDelta = (screenUv - uSpotlightCenter) / max(vec2(0.05), uSpotlightRadius);
+        float spotDist = length(spotDelta);
+        float spotFactor = smoothstep(0.18, 1.0 + uSpotlightFeather, spotDist);
+
+        // Base focal rotation
+        vec2 rotNorm = normalize(length(uRotation) > 0.001 ? uRotation : vec2(1.0, 0.0));
+        uv = mat2(rotNorm.x, -rotNorm.y, rotNorm.y, rotNorm.x) * uv;
+
+        // Continuous slow cosmic rotation
+        uv *= Rot(uTime * uRotationSpeed);
+
+        // Mouse repulsion in normalized space
+        vec2 mousePos = (uMouse * uResolution - focalPx) / minDim;
+        mousePos = mat2(rotNorm.x, -rotNorm.y, rotNorm.y, rotNorm.x) * mousePos;
+        mousePos *= Rot(uTime * uRotationSpeed);
+
+        if (uMouseActiveFactor > 0.001) {
+          vec2 diff = uv - mousePos;
+          float dist = length(diff);
+          float repel = (uRepulsionStrength * 0.055) / (dist * dist + 0.085);
+          uv += normalize(diff + 1e-4) * min(repel, 0.28) * uMouseActiveFactor;
+        }
+
+        if (uAutoCenterRepulsion > 0.001) {
+          float cDist = length(uv);
+          float cRepel = (uAutoCenterRepulsion * 0.04) / (cDist + 0.15);
+          uv += normalize(uv + 1e-4) * min(cRepel, 0.2) * (1.0 - uMouseActiveFactor);
+        }
+
+        // Intro radial reveal from focal center
+        float rFromCenter = length(uv);
+        float introRadius = mix(0.0, 1.65, smoothstep(0.0, 1.0, uIntro));
+        float introMask = smoothstep(introRadius, introRadius - 0.35, rFromCenter);
+        if (uIntro <= 0.001) {
+          fragColor = vec4(0.0, 0.0, 0.0, 0.0);
+          return;
+        }
+
+        vec3 accum = vec3(0.0);
+        float layersCount = max(1.0, uLayers);
+        float travel = uTime * uStarSpeed * 0.11 + uWarpOffset;
+
+        for (int i = 0; i < 5; i++) {
+          float fi = float(i);
+          if (fi >= layersCount) break;
+
+          float layerFrac = fi / layersCount;
+          float depth = fract(layerFrac + travel);
+          float scale = mix(17.5 * uDensity, 0.85 * uDensity, depth);
+          float fade = depth * smoothstep(1.0, 0.84, depth);
+
+          // Nearer layers respond slightly more to warp
+          vec2 layerUv = uv * scale + vec2(fi * 13.7, fi * 29.3);
+          float layerAlpha = mix(0.45, 1.0, depth);
+          accum += StarLayer(layerUv, fi, spotFactor) * fade * layerAlpha;
+        }
+
+        // Smooth feathered spotlight brightness (~45-60% in center, subtle outer emphasis)
+        float brightnessProfile = mix(uSpotlightMinBright, uSpotlightOuterBoost, spotFactor);
+        accum *= brightnessProfile;
+
+        // Warp subtle brightness lift
+        accum *= (1.0 + uWarpBoost * 0.28);
+
+        accum *= introMask * uOpacity * uExitDim;
+        float alpha = clamp(max(accum.r, max(accum.g, accum.b)) * 1.15, 0.0, 1.0);
+        fragColor = vec4(accum, alpha);
+      }
+    `;
+
+    function compileShader(type, src) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+        gl.deleteShader(s);
+        return null;
+      }
+      return s;
+    }
+
+    function createProgram(vsSrc, fsSrc) {
+      const vs = compileShader(gl.VERTEX_SHADER, vsSrc);
+      const fs = compileShader(gl.FRAGMENT_SHADER, fsSrc);
+      if (!vs || !fs) return null;
+      const p = gl.createProgram();
+      gl.attachShader(p, vs);
+      gl.attachShader(p, fs);
+      gl.linkProgram(p);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+        gl.deleteProgram(p);
+        return null;
+      }
+      return p;
+    }
+
+    function resize() {
+      if (!gl || contextLost) return;
+      const rect = stageEl.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, cfg.dpr);
+      width = Math.max(2, Math.floor(rect.width * dpr));
+      height = Math.max(2, Math.floor(rect.height * dpr));
+      if (canvasEl.width !== width || canvasEl.height !== height) {
+        canvasEl.width = width;
+        canvasEl.height = height;
+      }
+      gl.viewport(0, 0, width, height);
+    }
+
+    function initGL() {
+      gl = canvasEl.getContext('webgl2', {
+        alpha: Boolean(cfg.transparent),
+        antialias: false,
+        premultipliedAlpha: false,
+        powerPreference: 'high-performance',
+        preserveDrawingBuffer: false
+      });
+      if (!gl) return false;
+
+      program = createProgram(VS, FS_GALAXY);
+      if (!program) return false;
+
+      const uNames = [
+        'uResolution', 'uTime', 'uFocal', 'uRotation', 'uStarSpeed', 'uDensity',
+        'uStarSize', 'uSpeed', 'uMouse', 'uGlowIntensity', 'uTwinkleIntensity',
+        'uRotationSpeed', 'uRepulsionStrength', 'uMouseActiveFactor',
+        'uAutoCenterRepulsion', 'uFlareIntensity', 'uLayers', 'uIntro',
+        'uWarpOffset', 'uWarpBoost', 'uOpacity', 'uExitDim',
+        'uColor0', 'uColor1', 'uColor2', 'uColor3',
+        'uSpotlightCenter', 'uSpotlightRadius', 'uSpotlightFeather',
+        'uSpotlightMinBright', 'uSpotlightMinContrib', 'uSpotlightOuterBoost'
+      ];
+      uniforms = {};
+      uNames.forEach((name) => {
+        uniforms[name] = gl.getUniformLocation(program, name);
+      });
+
+      quadVao = gl.createVertexArray();
+      gl.bindVertexArray(quadVao);
+      quadBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0);
+      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      gl.bindVertexArray(null);
+
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.clearColor(0, 0, 0, 0);
+
+      resize();
+      return true;
+    }
+
+    const c0 = hexToRgbNorm(cfg.starColors[0]);
+    const c1 = hexToRgbNorm(cfg.starColors[1]);
+    const c2 = hexToRgbNorm(cfg.starColors[2]);
+    const c3 = hexToRgbNorm(cfg.starColors[3]);
+
+    function updateSpotlight() {
+      if (!cfg.spotlightEl || !stageEl) return;
+      const stageRect = stageEl.getBoundingClientRect();
+      const elRect = cfg.spotlightEl.getBoundingClientRect();
+      if (stageRect.width <= 0 || stageRect.height <= 0 || elRect.width <= 0 || elRect.height <= 0) return;
+
+      const cx = (elRect.left + elRect.width * 0.5 - stageRect.left) / stageRect.width;
+      const cy = 1.0 - (elRect.top + elRect.height * 0.5 - stageRect.top) / stageRect.height;
+      const halfW = (elRect.width * 0.5) / stageRect.width;
+      const halfH = (elRect.height * 0.5) / stageRect.height;
+      const mobileNow = stageRect.width < 768;
+
+      spotCenterX = cx;
+      spotCenterY = cy;
+      spotRadiusX = Math.max(0.14, Math.min(mobileNow ? 0.36 : 0.42, halfW * 1.45 + 0.06));
+      spotRadiusY = Math.max(0.10, Math.min(mobileNow ? 0.24 : 0.30, halfH * 2.1 + 0.06));
+    }
+
+    function renderFrame() {
+      if (!gl || contextLost || destroyed) return;
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.useProgram(program);
+
+      gl.uniform2f(uniforms.uResolution, width, height);
+      gl.uniform1f(uniforms.uTime, simTime);
+      gl.uniform2f(uniforms.uFocal, cfg.focal[0], cfg.focal[1]);
+      gl.uniform2f(uniforms.uRotation, cfg.rotation[0], cfg.rotation[1]);
+      gl.uniform1f(uniforms.uStarSpeed, cfg.starSpeed);
+      gl.uniform1f(uniforms.uDensity, cfg.density);
+      gl.uniform1f(uniforms.uStarSize, cfg.starSize);
+      gl.uniform1f(uniforms.uSpeed, cfg.speed);
+      gl.uniform2f(uniforms.uMouse, smoothMouseX, smoothMouseY);
+      gl.uniform1f(uniforms.uGlowIntensity, cfg.glowIntensity);
+      gl.uniform1f(uniforms.uTwinkleIntensity, cfg.twinkleIntensity);
+      gl.uniform1f(uniforms.uRotationSpeed, cfg.rotationSpeed);
+      gl.uniform1f(uniforms.uRepulsionStrength, cfg.repulsionStrength);
+      gl.uniform1f(uniforms.uMouseActiveFactor, cfg.mouseRepulsion ? mouseActive : 0.0);
+      gl.uniform1f(uniforms.uAutoCenterRepulsion, cfg.autoCenterRepulsion);
+      gl.uniform1f(uniforms.uFlareIntensity, cfg.flareIntensity);
+      gl.uniform1f(uniforms.uLayers, cfg.layers);
+      gl.uniform1f(uniforms.uIntro, introVal);
+      gl.uniform1f(uniforms.uWarpOffset, warpOffset);
+      gl.uniform1f(uniforms.uWarpBoost, warpVelocity + exitWarpBoost);
+      gl.uniform1f(uniforms.uOpacity, cfg.opacity);
+      gl.uniform1f(uniforms.uExitDim, exitDimVal);
+      gl.uniform3fv(uniforms.uColor0, c0);
+      gl.uniform3fv(uniforms.uColor1, c1);
+      gl.uniform3fv(uniforms.uColor2, c2);
+      gl.uniform3fv(uniforms.uColor3, c3);
+      gl.uniform2f(uniforms.uSpotlightCenter, spotCenterX, spotCenterY);
+      gl.uniform2f(uniforms.uSpotlightRadius, spotRadiusX, spotRadiusY);
+      gl.uniform1f(uniforms.uSpotlightFeather, cfg.spotlightFeather);
+      gl.uniform1f(uniforms.uSpotlightMinBright, cfg.spotlightMinBrightness);
+      gl.uniform1f(uniforms.uSpotlightMinContrib, cfg.spotlightMinContribution);
+      gl.uniform1f(uniforms.uSpotlightOuterBoost, cfg.spotlightOuterBoost);
+
+      gl.bindVertexArray(quadVao);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+
+    function tick(now) {
+      if (destroyed || paused || contextLost) return;
+      raf = requestAnimationFrame(tick);
+
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+      lastTs = now;
+
+      smoothMouseX += (targetMouseX - smoothMouseX) * 0.07;
+      smoothMouseY += (targetMouseY - smoothMouseY) * 0.07;
+      mouseActive += (targetMouseActive - mouseActive) * 0.07;
+
+      if (warpVelocity > 0.001 || exitWarpBoost > 0.001) {
+        warpOffset += dt * (warpVelocity * 0.42 + exitWarpBoost * 0.55);
+        warpVelocity *= Math.pow(0.08, dt);
+      } else {
+        warpVelocity = 0.0;
+      }
+
+      if (!cfg.disableAnimation) {
+        simTime += dt;
+      }
+      renderFrame();
+    }
+
+    function onPointerMove(e) {
+      if (!cfg.mouseInteraction || reducedMotion || e.pointerType === 'touch') return;
+      const rect = stageEl.getBoundingClientRect();
+      targetMouseX = (e.clientX - rect.left) / Math.max(1, rect.width);
+      targetMouseY = 1.0 - (e.clientY - rect.top) / Math.max(1, rect.height);
+      targetMouseActive = 1.0;
+    }
+
+    function onPointerLeave() {
+      targetMouseActive = 0.0;
+    }
+
+    function onContextLost(e) {
+      e.preventDefault();
+      contextLost = true;
+      if (raf) {
+        cancelAnimationFrame(raf);
+        raf = null;
+      }
+      canvasEl.classList.add('hidden');
+      if (fallbackEl) fallbackEl.classList.remove('hidden');
+    }
+
+    function onContextRestored() {
+      contextLost = false;
+      if (initGL()) {
+        if (fallbackEl) fallbackEl.classList.add('hidden');
+        canvasEl.classList.remove('hidden');
+        if (reducedMotion || cfg.disableAnimation) {
+          renderFrame();
+        } else {
+          lastTs = performance.now();
+          raf = requestAnimationFrame(tick);
+        }
+      }
+    }
+
+    const ok = initGL();
+    if (!ok) {
+      canvasEl.classList.add('hidden');
+      if (fallbackEl) fallbackEl.classList.remove('hidden');
+      return {
+        isWebGL2: false,
+        setIntro: () => {},
+        setExitDim: () => {},
+        setExitWarp: () => {},
+        triggerWarp: () => {},
+        pause: () => {},
+        resume: () => {},
+        destroy: () => {}
+      };
+    }
+
+    function onSpotlightScroll() {
+      updateSpotlight();
+      if (reducedMotion || cfg.disableAnimation) renderFrame();
+    }
+
+    canvasEl.addEventListener('webglcontextlost', onContextLost);
+    canvasEl.addEventListener('webglcontextrestored', onContextRestored);
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('scroll', onSpotlightScroll, { passive: true });
+    document.addEventListener('mouseleave', onPointerLeave);
+
+    updateSpotlight();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (!destroyed) {
+          updateSpotlight();
+          if (reducedMotion || cfg.disableAnimation) renderFrame();
+        }
+      });
+    }
+
+    if ('ResizeObserver' in window) {
+      resizeObs = new ResizeObserver(() => {
+        resize();
+        updateSpotlight();
+        if (reducedMotion || cfg.disableAnimation) renderFrame();
+      });
+      resizeObs.observe(stageEl);
+      if (cfg.spotlightEl) resizeObs.observe(cfg.spotlightEl);
+    }
+
+    if (reducedMotion || cfg.disableAnimation) {
+      renderFrame();
+    } else {
+      lastTs = performance.now();
+      raf = requestAnimationFrame(tick);
+    }
+
+    return {
+      isWebGL2: true,
+      updateSpotlight() {
+        updateSpotlight();
+        if (reducedMotion || cfg.disableAnimation) renderFrame();
+      },
+      setIntro(v) {
+        introVal = v;
+        if (reducedMotion || cfg.disableAnimation) renderFrame();
+      },
+      setExitDim(v) {
+        exitDimVal = v;
+        if (reducedMotion || cfg.disableAnimation) renderFrame();
+      },
+      setExitWarp(v) {
+        exitWarpBoost = v;
+      },
+      triggerWarp() {
+        if (!cfg.clickWarp || reducedMotion || cfg.disableAnimation) return;
+        warpVelocity = 1.15;
+      },
+      pause() {
+        paused = true;
+        if (raf) {
+          cancelAnimationFrame(raf);
+          raf = null;
+        }
+      },
+      resume() {
+        paused = false;
+        if (!destroyed && !reducedMotion && !cfg.disableAnimation && !raf && !contextLost) {
+          lastTs = performance.now();
+          raf = requestAnimationFrame(tick);
+        }
+      },
+      destroy() {
+        destroyed = true;
+        if (raf) {
+          cancelAnimationFrame(raf);
+          raf = null;
+        }
+        if (resizeObs) resizeObs.disconnect();
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('scroll', onSpotlightScroll);
+        document.removeEventListener('mouseleave', onPointerLeave);
+        canvasEl.removeEventListener('webglcontextlost', onContextLost);
+        canvasEl.removeEventListener('webglcontextrestored', onContextRestored);
+        if (gl) {
+          if (quadBuf) gl.deleteBuffer(quadBuf);
+          if (quadVao) gl.deleteVertexArray(quadVao);
+          if (program) gl.deleteProgram(program);
+        }
+      }
+    };
+  }
+
+  global.createGalaxyBackground = createGalaxyBackground;
+})(window);
+</script>
+  <script type="module">
+    import * as THREE from 'https://esm.sh/three@0.170.0';
+    import { gsap } from 'https://esm.sh/gsap@3.12.5';
+
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+      const isMobile = window.innerWidth < 768;
+
+      const root = document.getElementById('welcome-root');
+      const stage = document.getElementById('canvas-stage');
+      const canvas = document.getElementById('studio-canvas');
+      const webglFallback = document.getElementById('webgl-fallback');
+      const spark = document.getElementById('awakening-spark');
+      const progressBar = document.getElementById('page-progress');
+      const sceneCounter = document.getElementById('scene-counter');
+
+      const heroEyebrow = document.getElementById('hero-eyebrow');
+      const heading = document.getElementById('hello-heading');
+      const identityBlock = document.getElementById('identity-block');
+      const rotatingRoleEl = document.getElementById('rotating-role');
+      const enterWrap = document.getElementById('enter-cta-wrap');
+      const enterBtn = document.getElementById('enter-portfolio-btn');
+      const skipBtn = document.getElementById('skip-intro-btn');
+      const scrollIndicator = document.getElementById('scroll-indicator');
+
+      const soundBtn = document.getElementById('sound-toggle-btn');
+      const soundLabel = document.getElementById('sound-label');
+      const soundIconOff = document.getElementById('sound-icon-off');
+      const soundIconOn = document.getElementById('sound-icon-on');
+
+      const cursorDot = document.getElementById('cursor-dot');
+      const cursorRing = document.getElementById('cursor-ring');
+
+      let isTransitioning = false;
+      let isPageHidden = false;
+      let rafId = null;
+      let roleInterval = null;
+
+      // --- 1. NAVIGATION TARGET ---
+      const hasScreensSegment = window.location.pathname.indexOf('/screens/') !== -1;
+      const desktopCandidates = hasScreensSegment
+        ? ['../gmkxcode-desktop/GMKXCODEDesktop.html', '/screens/gmkxcode-desktop/GMKXCODEDesktop.html']
+        : ['/screens/gmkxcode-desktop/GMKXCODEDesktop.html', '../gmkxcode-desktop/GMKXCODEDesktop.html', './screens/gmkxcode-desktop/GMKXCODEDesktop.html'];
+      const mobileCandidates = hasScreensSegment
+        ? ['../gmkxcode-mobile/GMKXCODEMobile.html', '/screens/gmkxcode-mobile/GMKXCODEMobile.html']
+        : ['/screens/gmkxcode-mobile/GMKXCODEMobile.html', '../gmkxcode-mobile/GMKXCODEMobile.html', './screens/gmkxcode-mobile/GMKXCODEMobile.html'];
+
+      let resolvedDesktopUrl = desktopCandidates[0];
+      let resolvedMobileUrl = mobileCandidates[0];
+      let desktopProbePromise = null;
+      let mobileProbePromise = null;
+
+      async function probeValidUrl(candidates) {
+        if (window.location.protocol === 'file:') return candidates[0];
+        for (let i = 0; i < candidates.length; i++) {
+          const url = candidates[i];
+          try {
+            const res = await fetch(url, { method: 'HEAD' });
+            if (res.ok) return url;
+          } catch (e) {}
+        }
+        return candidates[0];
+      }
+
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        desktopProbePromise = probeValidUrl(desktopCandidates).then((url) => { resolvedDesktopUrl = url; return url; });
+        mobileProbePromise = probeValidUrl(mobileCandidates).then((url) => { resolvedMobileUrl = url; return url; });
+      }
+
+      let hasNavigated = false;
+      function markWelcomeHandoff() {
+        try {
+          window.sessionStorage.setItem('gmkxcode_entered', '1');
+        } catch (e) {}
+      }
+
+      function withEnterParam(url) {
+        if (!url) return url;
+        if (url.indexOf('enter=1') !== -1) return url;
+        var hashIdx = url.indexOf('#');
+        var base = hashIdx === -1 ? url : url.slice(0, hashIdx);
+        var hash = hashIdx === -1 ? '' : url.slice(hashIdx);
+        var sep = base.indexOf('?') === -1 ? '?' : '&';
+        return base + sep + 'enter=1' + hash;
+      }
+
+      async function navigateToPortfolio() {
+        if (hasNavigated) return;
+        hasNavigated = true;
+        markWelcomeHandoff();
+        const isSmallViewport = window.innerWidth < 768;
+        let target = isSmallViewport ? resolvedMobileUrl : resolvedDesktopUrl;
+        const pendingProbe = isSmallViewport ? mobileProbePromise : desktopProbePromise;
+        if (pendingProbe) {
+          try {
+            target = await pendingProbe;
+          } catch (e) {}
+        }
+        cleanupAll();
+        window.location.href = withEnterParam(target);
+      }
+
+      // --- 2. SPLITTEXT (React Bits faithful GSAP implementation) ---
+      // effect: flip, splitType: chars, staggerFrom: center, delay: 45, duration: 0.9, hoverEffect: lift, mask: true
+      function prepareSplitText(el) {
+        const raw = el.textContent.trim();
+        el.textContent = '';
+        const chars = [];
+        for (let i = 0; i < raw.length; i++) {
+          const ch = raw[i];
+          if (ch === ' ') {
+            const sp = document.createElement('span');
+            sp.className = 'split-space';
+            sp.setAttribute('aria-hidden', 'true');
+            sp.innerHTML = '&nbsp;';
+            el.appendChild(sp);
+          } else {
+            const mask = document.createElement('span');
+            mask.className = 'split-char-mask';
+            mask.setAttribute('aria-hidden', 'true');
+            const span = document.createElement('span');
+            span.className = 'split-char';
+            span.textContent = ch;
+            mask.appendChild(span);
+            el.appendChild(mask);
+            chars.push(span);
+          }
+        }
+        return chars;
+      }
+
+      const splitChars = prepareSplitText(heading);
+
+      // --- 3. ROTATING ROLES ---
+      const roles = [
+        'PYTHON DEVELOPMENT',
+        'NETWORKING',
+        'CYBERSECURITY',
+        'ARTIFICIAL INTELLIGENCE'
+      ];
+      let roleIdx = 0;
+      if (!reducedMotion) {
+        roleInterval = setInterval(() => {
+          roleIdx = (roleIdx + 1) % roles.length;
+          gsap.to(rotatingRoleEl, {
+            opacity: 0,
+            duration: 0.25,
+            ease: 'power2.in',
+            onComplete: () => {
+              rotatingRoleEl.textContent = roles[roleIdx];
+              gsap.to(rotatingRoleEl, { opacity: 1, duration: 0.3, ease: 'power2.out' });
+            }
+          });
+        }, 2400);
+      }
+
+      // --- 4. WEB AUDIO STUDIO SOUND ENGINE (Off by default) ---
+      let audioCtx = null;
+      let masterGain = null;
+      let soundEnabled = false;
+
+      function toggleSound() {
+        if (!soundEnabled) {
+          try {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!audioCtx && AudioContextClass) {
+              audioCtx = new AudioContextClass();
+              masterGain = audioCtx.createGain();
+              masterGain.gain.value = 0.0001;
+              masterGain.connect(audioCtx.destination);
+
+              // Subtle warm studio pad (two detuned low-pass sine oscillators)
+              const filter = audioCtx.createBiquadFilter();
+              filter.type = 'lowpass';
+              filter.frequency.value = 240;
+              filter.connect(masterGain);
+
+              const osc1 = audioCtx.createOscillator();
+              osc1.type = 'sine';
+              osc1.frequency.value = 65.41; // C2
+              osc1.connect(filter);
+              osc1.start();
+
+              const osc2 = audioCtx.createOscillator();
+              osc2.type = 'triangle';
+              osc2.frequency.value = 98.0; // G2
+              osc2.connect(filter);
+              osc2.start();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+              audioCtx.resume();
+            }
+            if (masterGain && audioCtx) {
+              masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+              masterGain.gain.exponentialRampToValueAtTime(0.055, audioCtx.currentTime + 0.45);
+            }
+            soundEnabled = true;
+          } catch (e) {
+            soundEnabled = false;
+          }
+        } else {
+          if (masterGain && audioCtx) {
+            masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+            masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.25);
+          }
+          soundEnabled = false;
+        }
+        soundBtn.setAttribute('aria-pressed', String(soundEnabled));
+        soundLabel.textContent = soundEnabled ? 'SOUND ON' : 'SOUND OFF';
+        soundIconOff.classList.toggle('hidden', soundEnabled);
+        soundIconOn.classList.toggle('hidden', !soundEnabled);
+      }
+
+      soundBtn.addEventListener('click', toggleSound);
+
+      // --- 5. PAGE PROGRESS & SCENE COUNTER ---
+      function updateScrollProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, scrollTop / maxScroll));
+        progressBar.style.transform = `scaleX(${ratio})`;
+
+        const sections = document.querySelectorAll('section[data-scene]');
+        let currentScene = '01 / 03';
+        sections.forEach((sec) => {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= window.innerHeight * 0.45) {
+            currentScene = sec.getAttribute('data-scene');
+          }
+        });
+        if (sceneCounter) sceneCounter.textContent = currentScene;
+      }
+
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      // --- 6. CUSTOM DESKTOP CURSOR ---
+      let updateCursorFrame = null;
+      if (isFinePointer && !reducedMotion && cursorDot && cursorRing) {
+        document.body.classList.add('custom-cursor-active');
+        let cX = window.innerWidth / 2;
+        let cY = window.innerHeight / 2;
+        let rX = cX;
+        let rY = cY;
+
+        window.addEventListener('pointermove', (e) => {
+          cX = e.clientX;
+          cY = e.clientY;
+          cursorDot.style.opacity = '1';
+          cursorRing.style.opacity = '1';
+          cursorDot.style.left = `${cX}px`;
+          cursorDot.style.top = `${cY}px`;
+        }, { passive: true });
+
+        document.addEventListener('mouseleave', () => {
+          cursorDot.style.opacity = '0';
+          cursorRing.style.opacity = '0';
+        });
+
+        const interactiveTargets = document.querySelectorAll('a, button, .tilt-card');
+        interactiveTargets.forEach((el) => {
+          el.addEventListener('mouseenter', () => cursorRing.classList.add('is-hovering'));
+          el.addEventListener('mouseleave', () => cursorRing.classList.remove('is-hovering'));
+        });
+
+        updateCursorFrame = () => {
+          rX += (cX - rX) * 0.18;
+          rY += (cY - rY) * 0.18;
+          cursorRing.style.left = `${rX}px`;
+          cursorRing.style.top = `${rY}px`;
+        };
+      }
+
+      // --- 7. 3D TILT SKILL & PROJECT CARDS + MAGNETIC CTA ---
+      if (isFinePointer && !reducedMotion) {
+        document.querySelectorAll('.tilt-card').forEach((card) => {
+          card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width;
+            const py = (e.clientY - rect.top) / rect.height;
+            const rotY = (px - 0.5) * 12;
+            const rotX = (0.5 - py) * 12;
+            card.style.setProperty('--mx', `${px * 100}%`);
+            card.style.setProperty('--my', `${py * 100}%`);
+            card.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-6px)`;
+          });
+          card.addEventListener('pointerleave', () => {
+            card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+          });
+        });
+
+        // Magnetic CTA button
+        enterBtn.addEventListener('pointermove', (e) => {
+          const rect = enterBtn.getBoundingClientRect();
+          const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
+          const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.28;
+          enterBtn.style.transform = `translate3d(${dx}px, ${dy - 2}px, 0) scale(1.02)`;
+        });
+        enterBtn.addEventListener('pointerleave', () => {
+          enterBtn.style.transform = 'translate3d(0px, 0px, 0) scale(1)';
+        });
+      }
+
+      // --- 8. MIDNIGHT GALAXY WEBGL2 BACKGROUND ENGINE ---
+      const galaxyStage = document.getElementById('galaxy-stage');
+      const galaxyCanvas = document.getElementById('galaxy-canvas');
+      const galaxyFallback = document.getElementById('galaxy-fallback');
+
+      const galaxyBg = window.createGalaxyBackground(galaxyCanvas, galaxyStage, galaxyFallback, {
+        starColors: ['#F5F2EB', '#D8D8D8', '#A3A3A3', '#A9B9D6'],
+        density: isMobile ? 0.85 : 1.05,
+        glowIntensity: 0.32,
+        starSize: 0.95,
+        flareIntensity: 0.75,
+        twinkleIntensity: 0.3,
+        starSpeed: 0.38,
+        speed: 0.8,
+        rotationSpeed: 0.035,
+        layers: isMobile ? 3 : (window.innerWidth < 1024 ? 4 : 5),
+        direction: 'forward',
+        mouseInteraction: true,
+        mouseRepulsion: true,
+        repulsionStrength: 1.4,
+        autoCenterRepulsion: 0,
+        clickWarp: true,
+        intro: true,
+        focal: [0.5, 0.5],
+        rotation: [1, 0],
+        transparent: true,
+        backgroundColor: '#080808',
+        lightMode: false,
+        opacity: 0.9,
+        disableAnimation: false,
+        dpr: isMobile ? 1.5 : (window.innerWidth < 1024 ? 1.5 : 2),
+        reducedMotion,
+        spotlightEl: heading,
+        spotlightFeather: 1.15,
+        spotlightMinBrightness: 0.50,
+        spotlightMinContribution: 0.62,
+        spotlightOuterBoost: 1.14
+      });
+
+      // Background click warp (strictly ignore interactive controls & cards)
+      function handleBackgroundWarp(e) {
+        if (e.target && e.target.closest('a, button, input, textarea, select, [role="button"], .tilt-card, header, nav, aside')) {
+          return;
+        }
+        galaxyBg.triggerWarp();
+      }
+      window.addEventListener('click', handleBackgroundWarp);
+
+      // --- 9. CHECK WEBGL FOR THREE.JS LAYER ---
+      function hasWebGL() {
+        try {
+          const testCanvas = document.createElement('canvas');
+          return !!(window.WebGLRenderingContext && (testCanvas.getContext('webgl2') || testCanvas.getContext('webgl')));
+        } catch (e) {
+          return false;
+        }
+      }
+
+      if (!hasWebGL()) {
+        stage.classList.add('hidden');
+        spark.classList.add('hidden');
+        gsap.set(splitChars, { opacity: 1, rotationX: 0, y: 0 });
+        gsap.set([heroEyebrow, identityBlock, enterWrap, scrollIndicator], { opacity: 1, y: 0 });
+        enterBtn.addEventListener('click', navigateToPortfolio);
+        skipBtn.addEventListener('click', navigateToPortfolio);
+        return;
+      }
+
+      // --- 10. SUBDUED THREE.JS FLOATING GLASS ENVIRONMENT ---
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance'
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.1;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+      const baseCamZ = isMobile ? 8.2 : 6.4;
+      camera.position.set(0, 0, baseCamZ);
+
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x080808);
+      const panelGeo = new THREE.PlaneGeometry(12, 5);
+      const pIvory = new THREE.MeshBasicMaterial({ color: 0xF5F2EB, side: THREE.DoubleSide });
+      const pSilver = new THREE.MeshBasicMaterial({ color: 0xD8D8D8, side: THREE.DoubleSide });
+      const topPanel = new THREE.Mesh(panelGeo, pIvory);
+      topPanel.position.set(0, 6, 4);
+      topPanel.rotation.x = Math.PI / 2.3;
+      const leftPanel = new THREE.Mesh(panelGeo, pSilver);
+      leftPanel.position.set(-7, 1, -2);
+      leftPanel.rotation.y = Math.PI / 2.2;
+      const rightPanel = new THREE.Mesh(panelGeo, pSilver);
+      rightPanel.position.set(7, -1, 2);
+      rightPanel.rotation.y = -Math.PI / 2.2;
+      envScene.add(topPanel, leftPanel, rightPanel);
+      scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+      pmrem.dispose();
+
+      const ambientLight = new THREE.AmbientLight(0xD8D8D8, 0.35);
+      const keyLight = new THREE.DirectionalLight(0xF5F2EB, 1.8);
+      keyLight.position.set(4, 5, 5);
+      const rimLight = new THREE.DirectionalLight(0xD8D8D8, 1.2);
+      rimLight.position.set(-5, -3, -4);
+      scene.add(ambientLight, keyLight, rimLight);
+
+      const darkGlassMat = new THREE.MeshPhysicalMaterial({
+        color: 0x161616,
+        metalness: 0.78,
+        roughness: 0.14,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.08,
+        envMapIntensity: 1.4,
+        transparent: true,
+        opacity: 0.65
+      });
+
+      const ivoryGlassMat = new THREE.MeshPhysicalMaterial({
+        color: 0xF5F2EB,
+        metalness: 0.72,
+        roughness: 0.18,
+        clearcoat: 0.9,
+        clearcoatRoughness: 0.1,
+        envMapIntensity: 1.3,
+        transparent: true,
+        opacity: 0.55
+      });
+
+      const ringMat = new THREE.MeshStandardMaterial({
+        color: 0xD8D8D8,
+        metalness: 0.9,
+        roughness: 0.25,
+        transparent: true,
+        opacity: 0.28
+      });
+
+      const glassGroup = new THREE.Group();
+      scene.add(glassGroup);
+
+      const glassObjects = [];
+
+      const knotGeo = new THREE.TorusKnotGeometry(1.15, 0.28, isMobile ? 72 : 128, isMobile ? 14 : 24, 2, 3);
+      const knotMesh = new THREE.Mesh(knotGeo, darkGlassMat);
+      knotMesh.position.set(isMobile ? 0 : 2.3, isMobile ? 1.4 : 0.35, -1.2);
+      glassGroup.add(knotMesh);
+      glassObjects.push({ mesh: knotMesh, basePos: knotMesh.position.clone(), speed: 0.32, amp: 0.16 });
+
+      const icoGeo = new THREE.IcosahedronGeometry(0.85, 0);
+      const icoMesh = new THREE.Mesh(icoGeo, ivoryGlassMat);
+      icoMesh.position.set(isMobile ? -1.4 : -2.6, isMobile ? -1.2 : 0.7, -1.8);
+      glassGroup.add(icoMesh);
+      glassObjects.push({ mesh: icoMesh, basePos: icoMesh.position.clone(), speed: 0.42, amp: 0.18 });
+
+      const octGeo = new THREE.OctahedronGeometry(0.62, 0);
+      const octMesh = new THREE.Mesh(octGeo, darkGlassMat);
+      octMesh.position.set(isMobile ? 1.3 : 2.7, -1.65, -0.9);
+      glassGroup.add(octMesh);
+      glassObjects.push({ mesh: octMesh, basePos: octMesh.position.clone(), speed: 0.48, amp: 0.14 });
+
+      const orbitRing1 = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.012, 12, isMobile ? 56 : 110), ringMat);
+      orbitRing1.rotation.set(1.1, 0.3, 0);
+      orbitRing1.position.set(0, 0, -2.2);
+      glassGroup.add(orbitRing1);
+
+      const orbitRing2 = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.009, 12, isMobile ? 56 : 110), ringMat);
+      orbitRing2.rotation.set(0.6, -0.5, 0.2);
+      orbitRing2.position.set(0, 0, -3.0);
+      glassGroup.add(orbitRing2);
+
+      // Subdued atmospheric particles so LineSpiral remains dominant
+      const particleCount = isMobile ? 28 : 65;
+      const pBasePos = new Float32Array(particleCount * 3);
+      const pCurrPos = new Float32Array(particleCount * 3);
+      for (let i = 0; i < particleCount; i++) {
+        const x = (Math.random() - 0.5) * 13;
+        const y = (Math.random() - 0.5) * 9;
+        const z = (Math.random() - 0.5) * 5 - 1;
+        pBasePos[i * 3] = x;
+        pBasePos[i * 3 + 1] = y;
+        pBasePos[i * 3 + 2] = z;
+        pCurrPos[i * 3] = x;
+        pCurrPos[i * 3 + 1] = y;
+        pCurrPos[i * 3 + 2] = z;
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pCurrPos, 3));
+      const pMat = new THREE.PointsMaterial({
+        color: 0xF5F2EB,
+        size: 0.028,
+        transparent: true,
+        opacity: reducedMotion ? 0.2 : 0
+      });
+      const particles = new THREE.Points(pGeo, pMat);
+      scene.add(particles);
+
+      let pointerX = 0;
+      let pointerY = 0;
+      let targetCamX = 0;
+      let targetCamY = 0;
+
+      function updatePointer(clientX, clientY) {
+        pointerX = (clientX / window.innerWidth) * 2 - 1;
+        pointerY = -(clientY / window.innerHeight) * 2 + 1;
+      }
+
+      window.addEventListener('pointermove', (e) => updatePointer(e.clientX, e.clientY), { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches[0]) {
+          updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      // --- 11. COORDINATED CINEMATIC OPENING TIMELINE ---
+      let masterTl = null;
+      const galaxyTweenProxy = { intro: reducedMotion ? 1 : 0, exitDim: 1, exitWarp: 0 };
+
+      if (reducedMotion) {
+        gsap.set(spark, { opacity: 0, scale: 0 });
+        gsap.set(pMat, { opacity: 0.2 });
+        gsap.set(splitChars, { opacity: 1, y: 0, rotationX: 0 });
+        heading.classList.add('is-revealed');
+      } else {
+        gsap.set(splitChars, { opacity: 0, y: 28, rotationX: -90 });
+        gsap.set(glassGroup.scale, { x: 0.78, y: 0.78, z: 0.78 });
+
+        masterTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+        masterTl
+          // Scene 1 & 2: Awakening Spark + Galaxy Emergence from Central Focal Darkness
+          .fromTo(spark, { scale: 0, opacity: 0 }, { scale: 1.3, opacity: 1, duration: 0.3, ease: 'power2.out' })
+          .to(spark, { scale: 0, opacity: 0, duration: 0.3, ease: 'power2.in' }, '+=0.04')
+          .to(galaxyTweenProxy, {
+            intro: 1.0,
+            duration: 1.35,
+            ease: 'power2.out',
+            onUpdate: () => galaxyBg.setIntro(galaxyTweenProxy.intro)
+          }, 0.08)
+          .to(pMat, { opacity: 0.22, duration: 0.9 }, 0.2)
+          .to(glassGroup.scale, { x: 1, y: 1, z: 1, duration: 1.0, ease: 'power3.out' }, 0.2)
+          // Scene 4: SplitText Flip Reveal (center stagger, 45ms delay, 0.9s duration)
+          .to(splitChars, {
+            opacity: 1,
+            y: 0,
+            rotationX: 0,
+            duration: 0.9,
+            stagger: { each: 0.045, from: 'center' },
+            ease: 'power3.out',
+            onComplete: () => heading.classList.add('is-revealed')
+          }, 0.35)
+          // Scene 5: Interface Reveal (Eyebrow, Identity, CTA, Scroll Indicator)
+          .from([heroEyebrow, identityBlock, enterWrap, scrollIndicator], {
+            y: 12,
+            duration: 0.65,
+            stagger: 0.08
+          }, 0.45);
+      }
+
+      // --- 12. CINEMATIC TRANSITION vs SKIP INTRO ---
+      function triggerExploreTransition() {
+        if (isTransitioning) return;
+        isTransitioning = true;
+        enterBtn.disabled = true;
+        enterBtn.setAttribute('aria-disabled', 'true');
+        if (skipBtn) {
+          skipBtn.disabled = true;
+          skipBtn.setAttribute('aria-disabled', 'true');
+        }
+        markWelcomeHandoff();
+        if (masterTl) masterTl.kill();
+        if (reducedMotion) {
+          galaxyBg.destroy();
+          navigateToPortfolio();
+          return;
+        }
+        const navFallbackTimer = setTimeout(() => {
+          galaxyBg.destroy();
+          navigateToPortfolio();
+        }, 760);
+        const exitTl = gsap.timeline({
+          onComplete: () => {
+            clearTimeout(navFallbackTimer);
+            galaxyBg.destroy();
+            navigateToPortfolio();
+          }
+        });
+        exitTl
+          .to(root, {
+            opacity: 0,
+            y: -18,
+            scale: 0.96,
+            rotationX: 4,
+            transformPerspective: 1200,
+            duration: 0.48,
+            ease: 'power2.in'
+          }, 0)
+          .to(galaxyTweenProxy, {
+            exitWarp: 1.2,
+            duration: 0.42,
+            ease: 'power2.out',
+            onUpdate: () => galaxyBg.setExitWarp(galaxyTweenProxy.exitWarp)
+          }, 0.02)
+          .to(galaxyTweenProxy, {
+            exitDim: 0,
+            duration: 0.52,
+            ease: 'power2.in',
+            onUpdate: () => galaxyBg.setExitDim(galaxyTweenProxy.exitDim)
+          }, 0.04)
+          .to(camera.position, {
+            z: -2.8,
+            duration: 0.54,
+            ease: 'power3.in'
+          }, 0.02)
+          .to(glassGroup.rotation, {
+            y: glassGroup.rotation.y + 0.65,
+            duration: 0.54,
+            ease: 'power2.in'
+          }, 0.02)
+          .to(document.body, {
+            opacity: 0,
+            duration: 0.24,
+            ease: 'power2.in'
+          }, 0.32);
+      }
+
+      enterBtn.addEventListener('click', triggerExploreTransition);
+      enterBtn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerExploreTransition();
+        }
+      });
+      skipBtn.addEventListener('click', () => {
+        markWelcomeHandoff();
+        galaxyBg.destroy();
+        navigateToPortfolio();
+      });
+
+      // --- 13. THREE.JS RENDER LOOP ---
+      const clock = new THREE.Clock();
+      function animate() {
+        if (isPageHidden) return;
+        rafId = requestAnimationFrame(animate);
+        const elapsed = clock.getElapsedTime();
+
+        if (!isTransitioning && !reducedMotion) {
+          const scrollRatio = Math.min(1, (window.scrollY || 0) / Math.max(1, document.documentElement.scrollHeight - window.innerHeight));
+
+          targetCamX = pointerX * 0.45;
+          targetCamY = pointerY * 0.3 - scrollRatio * 1.1;
+          camera.position.x += (targetCamX - camera.position.x) * 0.05;
+          camera.position.y += (targetCamY - camera.position.y) * 0.05;
+          camera.position.z += ((baseCamZ - scrollRatio * 1.2) - camera.position.z) * 0.05;
+          camera.lookAt(0, -scrollRatio * 0.4, -1);
+
+          glassObjects.forEach((item, idx) => {
+            item.mesh.rotation.x = elapsed * item.speed * 0.5 + idx;
+            item.mesh.rotation.y = elapsed * item.speed * 0.7;
+            item.mesh.position.y = item.basePos.y + Math.sin(elapsed * 0.9 + idx * 1.4) * item.amp;
+          });
+          orbitRing1.rotation.z = elapsed * 0.08;
+          orbitRing2.rotation.z = -elapsed * 0.06;
+
+          const posAttr = pGeo.getAttribute('position');
+          const worldPX = pointerX * 4.5;
+          const worldPY = pointerY * 3.0;
+          for (let i = 0; i < particleCount; i++) {
+            const ix = i * 3;
+            const bx = pBasePos[ix];
+            const by = pBasePos[ix + 1] + Math.sin(elapsed * 0.5 + i) * 0.12;
+            const bz = pBasePos[ix + 2];
+
+            const dx = bx - worldPX;
+            const dy = by - worldPY;
+            const distSq = dx * dx + dy * dy;
+            let offsetX = 0;
+            let offsetY = 0;
+            if (distSq < 4.5 && distSq > 0.001) {
+              const force = (1 - distSq / 4.5) * 0.55;
+              const invDist = 1 / Math.sqrt(distSq);
+              offsetX = dx * invDist * force;
+              offsetY = dy * invDist * force;
+            }
+            pCurrPos[ix] += (bx + offsetX - pCurrPos[ix]) * 0.08;
+            pCurrPos[ix + 1] += (by + offsetY - pCurrPos[ix + 1]) * 0.08;
+            pCurrPos[ix + 2] = bz;
+          }
+          posAttr.needsUpdate = true;
+        }
+
+        if (updateCursorFrame) updateCursorFrame();
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      // --- 14. VISIBILITY, RESIZE & CLEANUP ---
+      document.addEventListener('visibilitychange', () => {
+        isPageHidden = document.hidden;
+        if (isPageHidden) {
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          galaxyBg.pause();
+        } else {
+          if (!rafId) {
+            clock.getDelta();
+            animate();
+          }
+          galaxyBg.resume();
+        }
+      });
+
+      function onResize() {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      }
+      window.addEventListener('resize', onResize);
+
+      function cleanupAll() {
+        if (rafId) cancelAnimationFrame(rafId);
+        if (roleInterval) clearInterval(roleInterval);
+        if (masterTl) masterTl.kill();
+        if (audioCtx) {
+          audioCtx.close().catch(() => {});
+        }
+        window.removeEventListener('resize', onResize);
+        window.removeEventListener('scroll', updateScrollProgress);
+        window.removeEventListener('click', handleBackgroundWarp);
+        galaxyBg.destroy();
+        renderer.dispose();
+        knotGeo.dispose();
+        icoGeo.dispose();
+        octGeo.dispose();
+        pGeo.dispose();
+        darkGlassMat.dispose();
+        ivoryGlassMat.dispose();
+        ringMat.dispose();
+        pMat.dispose();
+      }
+
+      window.addEventListener('pagehide', cleanupAll);
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,35 @@
+.gmkx-vp-root {
+  display: inline;
+  font-family: 'Roboto Flex', var(--font-headline, 'Plus Jakarta Sans', sans-serif);
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.gmkx-vp-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.gmkx-vp-char {
+  display: inline-block;
+  will-change: font-variation-settings, transform;
+  transform-origin: center bottom;
+}
+
+.gmkxcode-variable-heading {
+  font-family: 'Roboto Flex', var(--font-headline, 'Radio Canada Big', sans-serif);
+  font-variation-settings: 'wght' 400, 'opsz' 9;
+}
+
+.gmkxcode-variable-proximity {
+  font-family: 'Roboto Flex', var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-variation-settings: 'wght' 400, 'opsz' 9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gmkx-vp-char {
+    transform: none !important;
+  }
+}
