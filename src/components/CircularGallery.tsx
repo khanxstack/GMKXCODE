@@ -399,9 +399,21 @@ export function CircularGallery({
       stencil: false
     });
     if (!container || !canvas || !labelLayer || !caption || !gl) return undefined;
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+    };
+    const onContextRestored = () => {
+      engineRef.current?.wake();
+    };
+    canvas.addEventListener('webglcontextlost', onContextLost);
+    canvas.addEventListener('webglcontextrestored', onContextRestored);
 
     const program = link(gl);
-    if (!program) return undefined;
+    if (!program) {
+      canvas.removeEventListener('webglcontextlost', onContextLost);
+      canvas.removeEventListener('webglcontextrestored', onContextRestored);
+      return undefined;
+    }
     const u = program.uniforms;
 
     const vertices: number[] = [];
@@ -870,7 +882,8 @@ export function CircularGallery({
       const s = settingsRef.current;
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
-      view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
+      const maxDpr = window.innerWidth < 768 ? 1.25 : 2;
+      view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, maxDpr);
       canvas.width = Math.max(1, Math.round(view.width * view.ratio));
       canvas.height = Math.max(1, Math.round(view.height * view.ratio));
       const before = state.spacing;
@@ -1026,6 +1039,7 @@ export function CircularGallery({
     };
 
     const onKeyDown = (event: KeyboardEvent) => {
+      if (typeof event.key !== 'string') return;
       const s = settingsRef.current;
       const step = STEPS[event.key];
       state.lastInput = performance.now();
@@ -1057,7 +1071,7 @@ export function CircularGallery({
     };
 
     const onAnyKey = (event: KeyboardEvent) => {
-      if (event.key === 'Tab' || event.key.startsWith('Arrow')) typing = true;
+      if (event.key === 'Tab' || event.key?.startsWith('Arrow')) typing = true;
     };
 
     const onAnyPointer = () => {
@@ -1135,6 +1149,8 @@ export function CircularGallery({
       document.removeEventListener('visibilitychange', onVisibility);
       document.removeEventListener('keydown', onAnyKey, true);
       document.removeEventListener('pointerdown', onAnyPointer, true);
+      canvas.removeEventListener('webglcontextlost', onContextLost);
+      canvas.removeEventListener('webglcontextrestored', onContextRestored);
       labelLayer.replaceChildren();
       textures.forEach(entry => entry.texture && gl.deleteTexture(entry.texture));
       gl.deleteTexture(blank);

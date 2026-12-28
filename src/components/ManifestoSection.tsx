@@ -86,7 +86,7 @@ export function ManifestoSection() {
         </h2>
       </div>
 
-      {/* OGL FlexCarousel */}
+      {/* Seamless Infinite Left-to-Right Gallery */}
       <div className="manifesto-carousel w-full">
         <FlexCarousel
           items={MANIFESTO_CAROUSEL_ITEMS}

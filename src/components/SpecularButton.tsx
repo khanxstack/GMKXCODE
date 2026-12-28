@@ -119,11 +119,25 @@ export function SpecularButton({
     const canvas = canvasRef.current;
     if (!el || !canvas || fallback) return;
 
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isTouchOrMobile =
+      window.innerWidth < 768 || window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    if (prefersReduced || isTouchOrMobile) {
+      setFallback(true);
+      return;
+    }
+
     const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true });
     if (!gl) {
       setFallback(true);
       return;
     }
+
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      setFallback(true);
+    };
+    canvas.addEventListener('webglcontextlost', onContextLost);
 
     const compile = (type: number, src: string) => {
       const sh = gl.createShader(type);
@@ -265,13 +279,24 @@ export function SpecularButton({
     ro.observe(el);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
 
+    const onVisibility = () => {
+      if (document.hidden && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
     return () => {
       cancelAnimationFrame(rafId);
       ro.disconnect();
       window.removeEventListener('pointermove', onPointerMove);
+      document.removeEventListener('visibilitychange', onVisibility);
+      canvas.removeEventListener('webglcontextlost', onContextLost);
       gl.deleteBuffer(buf);
       gl.deleteVertexArray(vao);
       gl.deleteProgram(prog);
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
   }, [
     baseEdgeColor,

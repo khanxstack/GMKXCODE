@@ -1,14 +1,15 @@
 import { SiFacebook, SiGithub, SiGmail, SiInstagram, SiX } from 'react-icons/si';
 import { FaLinkedin } from 'react-icons/fa6';
 import { GradientText } from './GradientText';
-import { ParticleText } from './ParticleText';
 import { LogoLoop, type LogoLoopItem } from './LogoLoop';
 
 const FOOTER_NAV_LINKS = [
   { label: 'Home', href: '#home' },
   { label: 'Work', href: '#work' },
   { label: 'About', href: '#about' },
+  { label: 'Education', href: '#education' },
   { label: 'Services', href: '#services' },
+  { label: 'Credentials', href: '#credentials' },
   { label: 'FAQ', href: '#faq' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -91,35 +92,15 @@ export function FooterSection() {
                 href={link.href}
                 className="hover:text-[#E5E4E2] transition-colors whitespace-nowrap"
               >
-                <ParticleText
-                  text={link.label}
-                  particleSize={1.25}
-                  density={4}
-                  color="#92949A"
-                  highlightColor="#E5E4E2"
-                  scatter={20}
-                  gatherDuration={700}
-                  stagger={50}
-                  pointerRepel={5}
-                  repelRadius={40}
-                />
+                {link.label}
               </a>
             ))}
           </nav>
         </div>
 
         {/* Part 2: Subtle Copyright Line */}
-        <div className="flex justify-center md:justify-start text-xs font-mono text-[#92949A]">
-          <ParticleText
-            text="© 2026 Ghulam Mohammed Khan Asim · GMKXCODE"
-            particleSize={1.2}
-            density={4}
-            color="#92949A"
-            highlightColor="#E5E4E2"
-            scatter={20}
-            gatherDuration={780}
-            stagger={65}
-          />
+        <div className="flex justify-center md:justify-start max-w-full overflow-hidden text-xs font-mono text-[#92949A]">
+          <span>© 2026 Ghulam Mohammed Khan Asim · GMKXCODE</span>
         </div>
 
         {/* Part 3: Separate Centered Bottom Row — Exactly 6 Unique Floating Social Icons */}

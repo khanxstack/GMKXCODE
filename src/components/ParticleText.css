@@ -10,7 +10,7 @@
 
 .gmkx-pt-canvas {
   display: block;
-  max-width: 100%;
+  max-width: calc(100% + 12px);
   pointer-events: none;
 }
 
@@ -19,6 +19,8 @@
   pointer-events: none;
   white-space: pre;
   line-height: 1.25;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .gmkx-pt-fallback {

@@ -57,7 +57,7 @@ body {
   background-color: var(--bg-void);
   color: var(--ivory);
   font-family: var(--font-body);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Cosmic & Atmospheric Studio Backgrounds */

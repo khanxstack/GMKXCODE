@@ -654,8 +654,10 @@ export const DitherVeil = ({
     if (!container) return undefined;
 
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const isTouchOnly = window.matchMedia?.('(hover: none) and (pointer: coarse)').matches;
+    const isMobile = window.innerWidth < 768;
     const renderer = new Renderer({
-      dpr: Math.min(window.devicePixelRatio || 1, 2),
+      dpr: Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 2),
       alpha: true,
       premultipliedAlpha: true,
       antialias: false,
@@ -666,6 +668,14 @@ export const DitherVeil = ({
     canvas.style.display = 'block';
     canvas.style.width = '100%';
     canvas.style.height = '100%';
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+    };
+    const onContextRestored = () => {
+      wakeRef.current?.();
+    };
+    canvas.addEventListener('webglcontextlost', onContextLost);
+    canvas.addEventListener('webglcontextrestored', onContextRestored);
     container.appendChild(canvas);
 
     const floatMask = renderer.isWebgl2 && !!renderer.getExtension('EXT_color_buffer_float');
@@ -865,6 +875,7 @@ export const DitherVeil = ({
 
     const frame = (now: number) => {
       raf = 0;
+      if (!visible || document.hidden) return;
       if (resizePending) {
         resizePending = false;
         applyLayout();
@@ -981,11 +992,11 @@ export const DitherVeil = ({
 
       const busy =
         pointer.inside || wanderOn || presence > 0.002 || bursts.length > 0 || now < trailUntil || (image && intro < 1);
-      if (busy && visible) raf = requestAnimationFrame(frame);
+      if (busy && visible && !document.hidden) raf = requestAnimationFrame(frame);
     };
 
     const wake = () => {
-      if (raf || !visible) return;
+      if (raf || !visible || document.hidden) return;
       last = performance.now();
       raf = requestAnimationFrame(frame);
     };
@@ -1008,6 +1019,9 @@ export const DitherVeil = ({
       }
       introStart = performance.now();
       wake();
+    };
+    img.onerror = () => {
+      image = null;
     };
     img.src = src;
 
@@ -1035,8 +1049,20 @@ export const DitherVeil = ({
       bursts.push({ x: pointer.x, y: pointer.y, start: performance.now() });
       if (bursts.length > MAX_BURSTS) bursts.shift();
     };
-    container.addEventListener('pointermove', onMove, { passive: true });
-    container.addEventListener('pointerenter', onMove, { passive: true });
+    const onVisibility = () => {
+      if (document.hidden && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      } else if (!document.hidden && visible) {
+        wake();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    if (!isTouchOnly) {
+      container.addEventListener('pointermove', onMove, { passive: true });
+      container.addEventListener('pointerenter', onMove, { passive: true });
+    }
     container.addEventListener('pointerdown', onDown, { passive: true });
     container.addEventListener('pointerleave', onLeave, { passive: true });
     container.addEventListener('pointercancel', onLeave, { passive: true });
@@ -1060,12 +1086,18 @@ export const DitherVeil = ({
       wakeRef.current = () => {};
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
       img.onload = null;
-      container.removeEventListener('pointermove', onMove);
-      container.removeEventListener('pointerenter', onMove);
+      img.onerror = null;
+      if (!isTouchOnly) {
+        container.removeEventListener('pointermove', onMove);
+        container.removeEventListener('pointerenter', onMove);
+      }
       container.removeEventListener('pointerdown', onDown);
       container.removeEventListener('pointerleave', onLeave);
       container.removeEventListener('pointercancel', onLeave);
+      canvas.removeEventListener('webglcontextlost', onContextLost);
+      canvas.removeEventListener('webglcontextrestored', onContextRestored);
       gl.getExtension('WEBGL_lose_context')?.loseContext();
       if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
     };

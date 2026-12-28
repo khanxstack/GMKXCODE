@@ -86,10 +86,12 @@ function SocialLogo({ brand }: { brand: string }) {
 
 export function AboutIdentitySection() {
   const [flipped, setFlipped] = useState(false);
-  const [swing, setSwing] = useState({ x: 0, y: 0, angle: 0 });
+  const stageRef = useRef<HTMLDivElement>(null);
+  const assemblyRef = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLDivElement>(null);
   const roleRef = useRef<HTMLParagraphElement>(null);
   const bioRef = useRef<HTMLParagraphElement>(null);
+  const wakePhysRef = useRef<() => void>(() => {});
 
   const physRef = useRef({
     x: 0,
@@ -103,13 +105,36 @@ export function AboutIdentitySection() {
   });
 
   useEffect(() => {
+    const stage = stageRef.current;
+    const assembly = assemblyRef.current;
+    if (!stage || !assembly) return;
+
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isTouchOnly = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
     if (prefersReduced) return;
+
     let rafId = 0;
+    let inView = false;
+
+    const applyTransform = () => {
+      const p = physRef.current;
+      const angle = -p.x * 0.22;
+      assembly.style.transform = `translate3d(${p.x.toFixed(2)}px, ${p.y.toFixed(2)}px, 0) rotateZ(${angle.toFixed(2)}deg)`;
+    };
+
+    const stop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
     const step = (now: number) => {
+      rafId = 0;
+      if (!inView || document.hidden) return;
       const p = physRef.current;
       if (!p.dragging) {
-        const breezeX = Math.sin(now * 0.0012) * 5;
+        const breezeX = isTouchOnly ? 0 : Math.sin(now * 0.0012) * 5;
         const ax = (breezeX - p.x) * 0.065;
         const ay = (0 - p.y) * 0.09;
         p.vx = (p.vx + ax) * 0.88;
@@ -117,11 +142,53 @@ export function AboutIdentitySection() {
         p.x += p.vx;
         p.y += p.vy;
       }
-      setSwing({ x: p.x, y: p.y, angle: -p.x * 0.22 });
+      applyTransform();
+      const settled =
+        isTouchOnly &&
+        !p.dragging &&
+        Math.abs(p.x) < 0.08 &&
+        Math.abs(p.y) < 0.08 &&
+        Math.abs(p.vx) < 0.05 &&
+        Math.abs(p.vy) < 0.05;
+      if (!settled) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        p.x = 0;
+        p.y = 0;
+        p.vx = 0;
+        p.vy = 0;
+        applyTransform();
+      }
+    };
+
+    const wake = () => {
+      if (rafId || !inView || document.hidden) return;
       rafId = requestAnimationFrame(step);
     };
-    rafId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(rafId);
+    wakePhysRef.current = wake;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries.some((entry) => entry.isIntersecting);
+        if (inView) wake();
+        else stop();
+      },
+      { rootMargin: '80px 0px' }
+    );
+    io.observe(stage);
+
+    const onVisibility = () => {
+      if (document.hidden) stop();
+      else wake();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    return () => {
+      stop();
+      wakePhysRef.current = () => {};
+      io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
   }, []);
 
   const handleLanyardDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -130,6 +197,7 @@ export function AboutIdentitySection() {
     physRef.current.startX = e.clientX - physRef.current.x;
     physRef.current.startY = e.clientY - physRef.current.y;
     e.currentTarget.setPointerCapture(e.pointerId);
+    wakePhysRef.current();
   };
 
   const handleLanyardMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -141,6 +209,10 @@ export function AboutIdentitySection() {
     }
     physRef.current.x = nx;
     physRef.current.y = ny;
+    if (assemblyRef.current) {
+      const angle = -nx * 0.22;
+      assemblyRef.current.style.transform = `translate3d(${nx.toFixed(2)}px, ${ny.toFixed(2)}px, 0) rotateZ(${angle.toFixed(2)}deg)`;
+    }
   };
 
   const handleLanyardUp = () => {
@@ -148,6 +220,7 @@ export function AboutIdentitySection() {
       setFlipped((f) => !f);
     }
     physRef.current.dragging = false;
+    wakePhysRef.current();
   };
 
   return (
@@ -159,7 +232,7 @@ export function AboutIdentitySection() {
       <div className="flex flex-col items-center text-center gap-3">
         <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#92949A]">
           <ParticleText
-            text="07 · Identity"
+            text="Identity"
             particleSize={1.3}
             density={4}
             color="#92949A"
@@ -222,6 +295,7 @@ export function AboutIdentitySection() {
           Drag to swing · Click to flip
         </p>
         <div
+          ref={stageRef}
           className="relative h-[438px] w-full max-w-sm flex flex-col items-center justify-start select-none"
           style={{ perspective: '1200px' }}
         >
@@ -230,9 +304,11 @@ export function AboutIdentitySection() {
 
           {/* Hanging Strap + Card Assembly */}
           <div
+            ref={assemblyRef}
             onPointerDown={handleLanyardDown}
             onPointerMove={handleLanyardMove}
             onPointerUp={handleLanyardUp}
+            onPointerCancel={handleLanyardUp}
             role="button"
             tabIndex={0}
             aria-label="Interactive 3D identity badge. Click to flip."
@@ -242,10 +318,7 @@ export function AboutIdentitySection() {
                 setFlipped((f) => !f);
               }
             }}
-            className="flex flex-col items-center cursor-grab active:cursor-grabbing origin-top"
-            style={{
-              transform: `translate3d(${swing.x}px, ${swing.y}px, 0) rotateZ(${swing.angle}deg)`,
-            }}
+            className="flex flex-col items-center cursor-grab active:cursor-grabbing origin-top will-change-transform"
           >
             {/* Obsidian Woven Strap */}
             <div className="w-6 h-20 bg-[#090A0D] border-x border-[#292B30] shadow-lg flex items-center justify-center">
@@ -278,8 +351,9 @@ export function AboutIdentitySection() {
 
                 <div className="w-full h-44 rounded-xl overflow-hidden border border-[#55585E]/50 bg-[#090A0D]">
                   <SafeImage
-                    src="/assets/aistudio/ilr_change_background_color_to_black_f8e8289d_2K_c4ba9d7e.jpg"
+                    src={ASSETS.portrait}
                     alt="Ghulam Mohammed Khan Asim badge portrait"
+                    loading="lazy"
                     fallbackLabel="GMKXCODE"
                     className="w-full h-full object-cover object-[50%_14%]"
                   />
@@ -295,7 +369,7 @@ export function AboutIdentitySection() {
                 </div>
               </div>
 
-              {/* Back Side — GMKX-007 & SYSTEM ONLINE */}
+              {/* Back Side — GMKX-007 */}
               <div
                 className="absolute inset-0 rounded-2xl overflow-hidden border border-[#55585E] bg-gradient-to-b from-[#151619] to-[#090A0D] p-5 flex flex-col justify-between text-left shadow-[0_30px_60px_-14px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(229,228,226,0.2)]"
                 style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
@@ -304,9 +378,8 @@ export function AboutIdentitySection() {
                   <span className="font-mono text-xs font-bold tracking-[0.16em] text-[#E5E4E2]">
                     GMKX-007
                   </span>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.12em] text-[#C0C0C0]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#E5E4E2]" aria-hidden="true" />
-                    SYSTEM ONLINE
+                  <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#92949A]">
+                    GMKXCODE
                   </span>
                 </div>
 
@@ -349,16 +422,7 @@ export function AboutIdentitySection() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 text-xs font-mono uppercase tracking-[0.14em] text-[#92949A]">
-            <ParticleText
-              text="About"
-              particleSize={1.3}
-              density={4}
-              color="#92949A"
-              highlightColor="#E5E4E2"
-              scatter={24}
-              gatherDuration={700}
-              stagger={60}
-            />
+            <span>About</span>
           </div>
 
           <p
@@ -380,18 +444,7 @@ export function AboutIdentitySection() {
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-[#C0C0C0]">
             {['Python', 'Networking', 'Cybersecurity', 'AI & ML', 'Full-Stack'].map((skill, idx, arr) => (
               <React.Fragment key={skill}>
-                <ParticleText
-                  text={skill}
-                  particleSize={1.25}
-                  density={4}
-                  color="#C0C0C0"
-                  highlightColor="#E5E4E2"
-                  scatter={22}
-                  gatherDuration={720}
-                  stagger={55}
-                  pointerRepel={6}
-                  repelRadius={46}
-                />
+                <span>{skill}</span>
                 {idx < arr.length - 1 && (
                   <span aria-hidden="true" className="text-[#55585E]">
                     ·
@@ -403,45 +456,14 @@ export function AboutIdentitySection() {
 
           <div className="w-full flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-[#55585E]/35 text-xs">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-medium text-[#E5E4E2]">
-                <ParticleText
-                  text="Ghulam Mohammed Khan Asim"
-                  particleSize={1.25}
-                  density={4}
-                  color="#E5E4E2"
-                  highlightColor="#C0C0C0"
-                  scatter={20}
-                  gatherDuration={750}
-                  stagger={60}
-                />
-              </span>
+              <span className="font-medium text-[#E5E4E2]">Ghulam Mohammed Khan Asim</span>
               <span aria-hidden="true" className="text-[#55585E]">
                 ·
               </span>
-              <span className="font-mono text-[#92949A]">
-                <ParticleText
-                  text="GMKXCODE"
-                  particleSize={1.25}
-                  density={4}
-                  color="#92949A"
-                  highlightColor="#E5E4E2"
-                  scatter={20}
-                  gatherDuration={750}
-                  stagger={60}
-                />
-              </span>
+              <span className="font-mono text-[#92949A]">GMKXCODE</span>
             </div>
             <span className="font-mono uppercase tracking-[0.14em] text-[#92949A]">
-              <ParticleText
-                text="Python · Network · Security"
-                particleSize={1.25}
-                density={4}
-                color="#92949A"
-                highlightColor="#E5E4E2"
-                scatter={20}
-                gatherDuration={750}
-                stagger={60}
-              />
+              Python · Network · Security
             </span>
           </div>
         </div>

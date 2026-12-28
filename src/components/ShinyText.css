@@ -1,0 +1,15 @@
+.gmkx-shiny-text {
+  display: inline-block;
+  color: var(--shiny-base, #e5e4e2);
+  background-image: var(
+    --shiny-gradient,
+    linear-gradient(125deg, #b8bac0 0%, #ffffff 36%, #d4d6db 58%, #ffffff 78%, #a9acb3 100%)
+  );
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}

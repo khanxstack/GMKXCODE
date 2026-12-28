@@ -53,16 +53,16 @@ const DISCIPLINE_ITEMS: AccordionGalleryItem[] = [
     num: '04',
     label: 'NETWORK ENGINEERING',
     subtitle: 'Routing topology, protocol analysis, and connected infrastructure fundamentals.',
-    image: ASSETS.capNetworking,
-    alt: 'Computer networking topology and connected infrastructure visual',
+    image: ASSETS.capDatabase,
+    alt: 'Computer networking topology and connected optical storage visual',
   },
   {
     id: 'cybersecurity',
     num: '05',
     label: 'CYBERSECURITY',
     subtitle: 'Defensive thinking, access controls, and hardened system design principles.',
-    image: ASSETS.capSecurity,
-    alt: 'Cybersecurity architecture and defensive system protection visual',
+    image: ASSETS.capAI,
+    alt: 'Cybersecurity architecture and prismatic spectral defense visual',
   },
 ];
 
@@ -77,51 +77,16 @@ interface WelcomeProjectSpec {
   github?: string;
 }
 
-// Strict link policy: do NOT invent or attach GitHub URLs for TaskFlow or NOVA Pulse
-const WELCOME_PROJECTS: WelcomeProjectSpec[] = [
-  {
-    id: 'taskflow',
-    num: '01',
-    title: 'TaskFlow — Productivity Dashboard',
-    shortTitle: 'TaskFlow',
-    description:
-      'Clean productivity dashboard organizing daily workflows, priorities, and focused task execution.',
-    image: PROJECTS.find((p) => p.id === 'taskflow')?.coverImage ?? ASSETS.taskflow,
-    demo: 'https://khanxstack.github.io/taskflow-productivity-dashboard/',
-  },
-  {
-    id: 'novapulse',
-    num: '02',
-    title: 'NOVA Pulse — Premium Headphones',
-    shortTitle: 'NOVA Pulse',
-    description:
-      'Editorial product showcase highlighting wireless spatial audio hardware and refined scroll motion.',
-    image: PROJECTS.find((p) => p.id === 'novapulse')?.coverImage ?? ASSETS.novaPulse,
-    demo: 'https://khanxstack.github.io/nova-pulse-headphones/',
-  },
-  {
-    id: 'quiz',
-    num: '03',
-    title: 'Quiz Application',
-    shortTitle: 'Quiz Application',
-    description:
-      'Timed interactive knowledge challenge with instant answer validation and real-time score tracking.',
-    image: PROJECTS.find((p) => p.id === 'quiz')?.coverImage ?? ASSETS.quizPreview,
-    demo: 'https://khanxstack.github.io/quiz-application',
-    github: 'https://github.com/khanxstack/quiz-application',
-  },
-  {
-    id: 'pennywise',
-    num: '04',
-    title: 'Pennywise — Smart Expense Tracker',
-    shortTitle: 'Pennywise',
-    description:
-      'Smart expense tracker for logging daily transactions, categories, and persistent local budgets.',
-    image: PROJECTS.find((p) => p.id === 'pennywise')?.coverImage ?? ASSETS.pennywisePreview,
-    demo: 'https://khanxstack.github.io/Pennywise-smart-expense-tracker/',
-    github: 'https://github.com/khanxstack/Pennywise-smart-expense-tracker',
-  },
-];
+const WELCOME_PROJECTS: WelcomeProjectSpec[] = PROJECTS.map((p) => ({
+  id: p.id,
+  num: p.num,
+  title: p.title,
+  shortTitle: p.label,
+  description: p.overview,
+  image: p.coverImage,
+  demo: p.demo,
+  github: p.repo,
+}));
 
 const CAROUSEL_ITEMS: DepthCarouselItem[] = WELCOME_PROJECTS.map((p) => ({
   id: p.id,
@@ -362,12 +327,12 @@ export function WelcomeExperience({ onEnterPortfolio }: WelcomeExperienceProps) 
       />
 
       {/* Top Navigation Shell with Floating Centered PillNav */}
-      <header className="fixed top-4 left-0 right-0 z-40 px-3 sm:px-6 md:px-8 pointer-events-none">
-        <div className="mx-auto w-full max-w-6xl grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4">
+      <header className="fixed top-4 left-0 right-0 z-40 px-2.5 sm:px-6 md:px-8 pointer-events-none">
+        <div className="mx-auto w-full max-w-6xl flex sm:grid sm:grid-cols-[1fr_auto_1fr] items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center justify-start min-w-0">
             <a
               href="#hero-stage"
-              className="pointer-events-auto inline-flex items-center rounded-full border border-[#E5E4E2]/14 bg-[#090A0D]/85 px-3.5 py-2 font-headline text-xs sm:text-sm md:text-base font-bold text-[#F5F5F5] tracking-[0.09em] whitespace-nowrap shrink-0 hover:border-[#E5E4E2]/36 transition-colors"
+              className="pointer-events-auto inline-flex items-center rounded-full border border-[#E5E4E2]/14 bg-[#090A0D]/85 px-3 sm:px-3.5 py-2 font-headline text-[11px] sm:text-sm md:text-base font-bold text-[#F5F5F5] tracking-[0.09em] whitespace-nowrap shrink-0 hover:border-[#E5E4E2]/36 transition-colors"
             >
               GMKXCODE
             </a>
@@ -414,7 +379,7 @@ export function WelcomeExperience({ onEnterPortfolio }: WelcomeExperienceProps) 
             <button
               type="button"
               onClick={onEnterPortfolio}
-              className="pointer-events-auto rounded-full bg-[#E5E4E2] text-[#050507] px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-semibold hover:bg-[#F5F5F5] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="pointer-events-auto rounded-full bg-[#E5E4E2] text-[#050507] px-2.5 sm:px-4 py-2 text-[11px] sm:text-xs font-semibold hover:bg-[#F5F5F5] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span className="hidden sm:inline">Skip Intro</span>
               <span className="sm:hidden">Skip</span>
@@ -584,7 +549,7 @@ export function WelcomeExperience({ onEnterPortfolio }: WelcomeExperienceProps) 
             accentColor="#D8D8D5"
             overlayColor="#090A0D"
             textColor="#E7E7E5"
-            grayscale
+            grayscale={false}
             showLabels
             duration={0.7}
             ease="power3.out"

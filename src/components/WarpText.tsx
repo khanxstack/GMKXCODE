@@ -134,12 +134,14 @@ export function WarpText({
       return;
     }
 
+    const isTouchOnly = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    const isMobileViewport = window.innerWidth < 768;
     let renderer: Renderer;
     try {
       renderer = new Renderer({
         alpha: true,
         premultipliedAlpha: true,
-        dpr: Math.min(window.devicePixelRatio || 1, 2),
+        dpr: Math.min(window.devicePixelRatio || 1, isMobileViewport ? 1 : 2),
       });
     } catch {
       setFallback(true);
@@ -149,6 +151,11 @@ export function WarpText({
     const gl = renderer.gl;
     gl.clearColor(0, 0, 0, 0);
     gl.canvas.className = 'gmkx-warptext-canvas';
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      setFallback(true);
+    };
+    gl.canvas.addEventListener('webglcontextlost', onContextLost);
     root.appendChild(gl.canvas);
 
     // Offscreen 2D canvas to rasterize crisp platinum-silver headline text
@@ -169,7 +176,7 @@ export function WarpText({
     const drawTextTexture = () => {
       const w = Math.max(320, Math.floor(root.clientWidth || 960));
       const h = Math.max(140, Math.floor(root.clientHeight || 260));
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, isMobileViewport ? 1 : 2);
       textCanvas.width = Math.floor(w * dpr);
       textCanvas.height = Math.floor(h * dpr);
 
@@ -267,9 +274,14 @@ export function WarpText({
     ro.observe(root);
 
     let inView = true;
+    let rafId = 0;
+    let wake = () => {};
+    let stop = () => {};
     const io = new IntersectionObserver(
       (entries) => {
         inView = entries.some((entry) => entry.isIntersecting);
+        if (inView && !document.hidden) wake();
+        else stop();
       },
       { threshold: 0.05 }
     );
@@ -301,41 +313,61 @@ export function WarpText({
       rippleStart = performance.now();
     };
 
-    root.addEventListener('pointermove', onPointerMove, { passive: true });
-    root.addEventListener('pointerleave', onPointerLeave, { passive: true });
+    if (!isTouchOnly) {
+      root.addEventListener('pointermove', onPointerMove, { passive: true });
+      root.addEventListener('pointerleave', onPointerLeave, { passive: true });
+    }
     root.addEventListener('click', onClick);
 
     document.fonts?.ready.then(drawTextTexture);
 
     const startTs = performance.now();
-    let rafId = 0;
     const loop = (now: number) => {
-      if (inView && !document.hidden) {
-        const elapsed = (now - startTs) * 0.001;
-        currPtr.x += (targetPtr.x - currPtr.x) * 0.1;
-        currPtr.y += (targetPtr.y - currPtr.y) * 0.1;
-        currPtr.active += (targetPtr.active - currPtr.active) * 0.08;
+      rafId = 0;
+      if (!inView || document.hidden) return;
+      const elapsed = (now - startTs) * 0.001;
+      currPtr.x += (targetPtr.x - currPtr.x) * 0.1;
+      currPtr.y += (targetPtr.y - currPtr.y) * 0.1;
+      currPtr.active += (targetPtr.active - currPtr.active) * 0.08;
 
-        program.uniforms.uTime.value = elapsed * speed * 1.4;
-        program.uniforms.uPointer.value = [currPtr.x, currPtr.y];
-        program.uniforms.uPointerActive.value = currPtr.active;
-        program.uniforms.uIntro.value = intro ? Math.min(1, elapsed / 1.1) : 1;
-        program.uniforms.uRipple.value = [
-          rippleOrigin[0],
-          rippleOrigin[1],
-          rippleStart > 0 ? (now - rippleStart) * 0.001 : 99,
-        ];
+      program.uniforms.uTime.value = elapsed * speed * 1.4;
+      program.uniforms.uPointer.value = [currPtr.x, currPtr.y];
+      program.uniforms.uPointerActive.value = currPtr.active;
+      program.uniforms.uIntro.value = intro ? Math.min(1, elapsed / 1.1) : 1;
+      program.uniforms.uRipple.value = [
+        rippleOrigin[0],
+        rippleOrigin[1],
+        rippleStart > 0 ? (now - rippleStart) * 0.001 : 99,
+      ];
 
-        renderer.render({ scene: mesh });
-      }
+      renderer.render({ scene: mesh });
       rafId = requestAnimationFrame(loop);
     };
-    rafId = requestAnimationFrame(loop);
+
+    stop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+    wake = () => {
+      if (!rafId && inView && !document.hidden) {
+        rafId = requestAnimationFrame(loop);
+      }
+    };
+    const onVisibility = () => {
+      if (document.hidden) stop();
+      else wake();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    wake();
 
     return () => {
-      cancelAnimationFrame(rafId);
+      stop();
       ro.disconnect();
       io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      gl.canvas.removeEventListener('webglcontextlost', onContextLost);
       root.removeEventListener('pointermove', onPointerMove);
       root.removeEventListener('pointerleave', onPointerLeave);
       root.removeEventListener('click', onClick);

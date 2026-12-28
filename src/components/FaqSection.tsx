@@ -141,6 +141,7 @@ export function FaqSection() {
               <SafeImage
                 src={ASSETS.portrait}
                 alt="Ghulam Mohammed Khan Asim"
+                loading="lazy"
                 fallbackLabel="GK"
                 className="w-full h-full object-cover object-[50%_18%]"
               />

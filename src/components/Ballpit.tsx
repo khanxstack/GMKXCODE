@@ -335,8 +335,22 @@ export function Ballpit({
       powerPreference: 'high-performance'
     });
     if (!container || !canvas || !gl) return undefined;
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      cancelAnimationFrame(raf);
+      raf = 0;
+    };
+    const onContextRestored = () => {
+      wakeRef.current?.();
+    };
+    canvas.addEventListener('webglcontextlost', onContextLost);
+    canvas.addEventListener('webglcontextrestored', onContextRestored);
     const shader = link(gl);
-    if (!shader) return undefined;
+    if (!shader) {
+      canvas.removeEventListener('webglcontextlost', onContextLost);
+      canvas.removeEventListener('webglcontextrestored', onContextRestored);
+      return undefined;
+    }
     const u = shader.uniforms;
 
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
@@ -1243,6 +1257,8 @@ export function Ballpit({
       window.removeEventListener('pointercancel', onPointerCancel);
       document.documentElement.removeEventListener('pointerleave', onPointerLeave);
       document.removeEventListener('visibilitychange', onVisibility);
+      canvas.removeEventListener('webglcontextlost', onContextLost);
+      canvas.removeEventListener('webglcontextrestored', onContextRestored);
       gl.deleteBuffer(quad);
       gl.deleteBuffer(instances);
       gl.deleteVertexArray(vao);

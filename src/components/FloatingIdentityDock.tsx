@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import {
+  Award,
   FolderGit2,
+  GraduationCap,
   HelpCircle,
   Home,
   Layers,
@@ -11,7 +13,6 @@ import {
 } from 'lucide-react';
 import { ASSETS } from '../data/portfolioData';
 import { SafeImage } from './SafeImage';
-import { ParticleText } from './ParticleText';
 
 interface FloatingIdentityDockProps {
   onReplayIntro: () => void;
@@ -21,7 +22,9 @@ const NAV_ITEMS = [
   { id: 'home', label: 'Home', href: '#home', icon: Home },
   { id: 'work', label: 'Work', href: '#work', icon: FolderGit2 },
   { id: 'about', label: 'About', href: '#about', icon: User },
+  { id: 'education', label: 'Education', href: '#education', icon: GraduationCap },
   { id: 'services', label: 'Services', href: '#services', icon: Layers },
+  { id: 'credentials', label: 'Credentials', href: '#credentials', icon: Award },
   { id: 'faq', label: 'FAQ', href: '#faq', icon: HelpCircle },
   { id: 'contact', label: 'Contact', href: '#contact', icon: Send },
 ];
@@ -32,7 +35,7 @@ export function FloatingIdentityDock({ onReplayIntro }: FloatingIdentityDockProp
 
   useEffect(() => {
     const onScroll = () => {
-      const ids = ['home', 'work', 'about', 'services', 'faq', 'contact'];
+      const ids = ['home', 'work', 'about', 'education', 'services', 'credentials', 'faq', 'contact'];
       let current = 'home';
       for (const id of ids) {
         const el = document.getElementById(id);
@@ -79,6 +82,8 @@ export function FloatingIdentityDock({ onReplayIntro }: FloatingIdentityDockProp
               <SafeImage
                 src={ASSETS.portrait}
                 alt="Ghulam Mohammed Khan Asim"
+                loading="eager"
+                fetchPriority="high"
                 fallbackLabel="GK"
                 className="w-full h-full object-cover object-[50%_18%] transition-transform duration-300 group-hover:scale-110"
               />
@@ -118,54 +123,36 @@ export function FloatingIdentityDock({ onReplayIntro }: FloatingIdentityDockProp
           <nav
             id="floating-nav-menu"
             aria-label="Primary Navigation"
-            className="mt-3 w-full rounded-2xl border border-white/12 bg-[#111318]/96 p-3 shadow-[0_24px_60px_-14px_rgba(0,0,0,0.95)] grid grid-cols-2 sm:grid-cols-3 gap-2"
+            className="mt-3 w-full rounded-2xl border border-white/12 bg-[#111318]/96 p-3 shadow-[0_24px_60px_-14px_rgba(0,0,0,0.95)] flex flex-col gap-2"
           >
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              const active = activeSection === item.id;
-              return (
-                <a
-                  key={item.id}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-medium transition-colors whitespace-nowrap ${
-                    active
-                      ? 'bg-[#F5F2EB] text-[#080808]'
-                      : 'text-[#D8D8D8] bg-[#181A20]/70 hover:bg-[#22252E] hover:text-white border border-white/5'
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5 shrink-0" />
-                  <ParticleText
-                    text={item.label}
-                    particleSize={1.15}
-                    density={6}
-                    color={active ? '#090A0D' : '#E7E7E5'}
-                    highlightColor={active ? '#282828' : '#D8D8D5'}
-                    highlightMode="motion"
-                    shape="circle"
-                    intro="gather"
-                    scatter={22}
-                    gatherDuration={750}
-                    stagger={70}
-                    clickBurst={false}
-                    pointerRepel={6}
-                    repelRadius={42}
-                    idleDrift={0}
-                    trigger="mount"
-                    fontSize="12px"
-                    fontWeight={500}
-                    glow={false}
-                  />
-                </a>
-              );
-            })}
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-2">
+              {NAV_ITEMS.map((item) => {
+                const Icon = item.icon;
+                const active = activeSection === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-medium transition-colors whitespace-nowrap sm:flex-[1_1_130px] sm:justify-center ${
+                      active
+                        ? 'bg-[#F5F2EB] text-[#080808]'
+                        : 'text-[#D8D8D8] bg-[#181A20]/70 hover:bg-[#22252E] hover:text-white border border-white/5'
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5 shrink-0" />
+                    <span>{item.label}</span>
+                  </a>
+                );
+              })}
+            </div>
             <button
               type="button"
               onClick={() => {
                 setOpen(false);
                 onReplayIntro();
               }}
-              className="col-span-2 sm:col-span-3 mt-1 flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-[#A3A3A3] border border-[#2A2A2A] hover:border-[#F5F2EB]/50 hover:text-[#F5F2EB] transition-colors cursor-pointer"
+              className="w-full mt-0.5 flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-[#A3A3A3] border border-[#2A2A2A] hover:border-[#F5F2EB]/50 hover:text-[#F5F2EB] transition-colors cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>Replay 3D Welcome Intro</span>

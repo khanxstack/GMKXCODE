@@ -97,3 +97,12 @@
     gap: 20px !important;
   }
 }
+
+@media (max-width: 380px) {
+  .gmkx-logoloop-list {
+    gap: 12px !important;
+  }
+  .gmkx-logoloop-link {
+    padding: 6px;
+  }
+}

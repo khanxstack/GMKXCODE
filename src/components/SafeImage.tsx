@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ImageOff } from 'lucide-react';
 
 interface SafeImageProps {
@@ -6,6 +6,7 @@ interface SafeImageProps {
   alt: string;
   className?: string;
   loading?: 'eager' | 'lazy';
+  fetchPriority?: 'high' | 'low' | 'auto';
   fallbackLabel?: string;
   ariaHidden?: boolean;
 }
@@ -15,10 +16,15 @@ export function SafeImage({
   alt,
   className = '',
   loading = 'eager',
+  fetchPriority,
   fallbackLabel,
   ariaHidden,
 }: SafeImageProps) {
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
 
   if (failed || !src) {
     return (
@@ -41,6 +47,8 @@ export function SafeImage({
       src={src}
       alt={alt}
       loading={loading}
+      decoding="async"
+      fetchPriority={fetchPriority}
       referrerPolicy="no-referrer"
       aria-hidden={ariaHidden}
       onError={() => setFailed(true)}

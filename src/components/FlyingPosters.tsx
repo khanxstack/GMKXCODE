@@ -113,7 +113,8 @@ export function FlyingPosters({ items, className = '' }: FlyingPostersProps) {
     let uVel: WebGLUniformLocation | null = null;
     let uRes: WebGLUniformLocation | null = null;
 
-    if (canvas) {
+    const isMobile = window.innerWidth < 768;
+    if (canvas && !isMobile) {
       try {
         gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true });
         if (gl) {
@@ -178,58 +179,89 @@ export function FlyingPosters({ items, className = '' }: FlyingPostersProps) {
     const ro = new ResizeObserver(resize);
     ro.observe(stage);
 
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      gl = null;
+      prog = null;
+      vao = null;
+      buf = null;
+    };
+    if (canvas) canvas.addEventListener('webglcontextlost', onContextLost);
+
     let inView = true;
+    let rafId = 0;
+    const stop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+    const tick = () => {
+      rafId = 0;
+      if (!inView || document.hidden) return;
+      const m = motionRef.current;
+      if (!m.dragging) {
+        m.target += 0.22; // gentle idle vertical glide
+      }
+      const prev = m.scroll;
+      m.scroll += (m.target - m.scroll) * 0.09;
+      m.vel = m.scroll - prev;
+
+      const maxLoop = 560;
+      colRefs.current.forEach((colEl, idx) => {
+        if (!colEl) return;
+        const dir = idx % 2 === 0 ? -1 : 1;
+        const raw = ((m.scroll * (0.85 + idx * 0.12)) % maxLoop + maxLoop) % maxLoop;
+        const offset = dir < 0 ? -raw * 0.55 : raw * 0.55 - maxLoop * 0.55;
+        const tilt = Math.max(-9, Math.min(9, m.vel * 0.45 * dir));
+        colEl.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) rotateX(${tilt.toFixed(2)}deg)`;
+      });
+
+      if (gl && prog && vao && canvas) {
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.useProgram(prog);
+        gl.uniform1f(uScroll, m.scroll);
+        gl.uniform1f(uVel, m.vel);
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.bindVertexArray(vao);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+    const wake = () => {
+      if (!rafId && inView && !document.hidden) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
     const io = new IntersectionObserver(
       (entries) => {
         inView = entries.some((entry) => entry.isIntersecting);
+        if (inView && !document.hidden) wake();
+        else stop();
       },
       { threshold: 0.05 }
     );
     io.observe(stage);
 
-    let rafId = 0;
-    const tick = () => {
-      if (inView && !document.hidden) {
-        const m = motionRef.current;
-        if (!m.dragging) {
-          m.target += 0.22; // gentle idle vertical glide
-        }
-        const prev = m.scroll;
-        m.scroll += (m.target - m.scroll) * 0.09;
-        m.vel = m.scroll - prev;
-
-        const maxLoop = 560;
-        colRefs.current.forEach((colEl, idx) => {
-          if (!colEl) return;
-          const dir = idx % 2 === 0 ? -1 : 1;
-          const raw = ((m.scroll * (0.85 + idx * 0.12)) % maxLoop + maxLoop) % maxLoop;
-          const offset = dir < 0 ? -raw * 0.55 : raw * 0.55 - maxLoop * 0.55;
-          const tilt = Math.max(-9, Math.min(9, m.vel * 0.45 * dir));
-          colEl.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) rotateX(${tilt.toFixed(2)}deg)`;
-        });
-
-        if (gl && prog && vao && canvas) {
-          gl.clear(gl.COLOR_BUFFER_BIT);
-          gl.useProgram(prog);
-          gl.uniform1f(uScroll, m.scroll);
-          gl.uniform1f(uVel, m.vel);
-          gl.uniform2f(uRes, canvas.width, canvas.height);
-          gl.bindVertexArray(vao);
-          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-        }
-      }
-      rafId = requestAnimationFrame(tick);
+    const onVisibility = () => {
+      if (document.hidden) stop();
+      else wake();
     };
-    rafId = requestAnimationFrame(tick);
+    document.addEventListener('visibilitychange', onVisibility);
+    wake();
 
     return () => {
-      cancelAnimationFrame(rafId);
+      stop();
       ro.disconnect();
       io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      if (canvas) canvas.removeEventListener('webglcontextlost', onContextLost);
       if (gl) {
         if (buf) gl.deleteBuffer(buf);
         if (vao) gl.deleteVertexArray(vao);
         if (prog) gl.deleteProgram(prog);
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
       }
     };
   }, [colCount]);
@@ -300,6 +332,7 @@ export function FlyingPosters({ items, className = '' }: FlyingPostersProps) {
                   <SafeImage
                     src={item.src}
                     alt={`${item.title} — ${item.subtitle}`}
+                    loading="lazy"
                     fallbackLabel={item.title}
                     className="gmkx-fp-img"
                   />

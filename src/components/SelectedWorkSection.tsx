@@ -1,85 +1,229 @@
-import { useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Code2 } from 'lucide-react';
-import { ASSETS } from '../data/portfolioData';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowUpRight, CheckCircle2, Code2, FileText, X } from 'lucide-react';
+import { PROJECTS, type ProjectItem } from '../data/portfolioData';
+import { SafeImage } from './SafeImage';
 import { ParticleText } from './ParticleText';
 import { TechText } from './TechText';
 import { VariableProximity } from './VariableProximity';
 import { CircularGallery, type CircularGalleryItem } from './CircularGallery';
 
-interface ShowcaseProject {
-  id: string;
-  num: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  image: string;
-  demo: string;
-  repo: string;
+interface ProjectCaseStudyModalProps {
+  project: ProjectItem;
+  onClose: () => void;
 }
 
-const SHOWCASE_PROJECTS: ShowcaseProject[] = [
-  {
-    id: 'taskflow',
-    num: '01',
-    title: 'TaskFlow',
-    subtitle: 'Productivity Dashboard',
-    description:
-      'A productivity-focused dashboard designed to organize tasks and streamline everyday workflows.',
-    image: ASSETS.taskflow,
-    demo: 'https://khanxstack.github.io/taskflow-productivity-dashboard/',
-    repo: 'https://github.com/khanxstack/taskflow-productivity-dashboard',
-  },
-  {
-    id: 'novapulse',
-    num: '02',
-    title: 'NOVA Pulse',
-    subtitle: 'Premium Headphones',
-    description:
-      'A premium headphone product experience featuring a modern visual presentation and interactive product-focused design.',
-    image: ASSETS.novaPulse,
-    demo: 'https://khanxstack.github.io/nova-pulse-headphones/',
-    repo: 'https://github.com/khanxstack/nova-pulse-headphones',
-  },
-  {
-    id: 'quiz',
-    num: '03',
-    title: 'Quiz Application',
-    subtitle: 'Interactive Quiz Platform',
-    description:
-      'An interactive quiz application built to deliver an engaging question-and-answer experience.',
-    image: ASSETS.quizPreview,
-    demo: 'https://khanxstack.github.io/quiz-application',
-    repo: 'https://github.com/khanxstack/quiz-application',
-  },
-  {
-    id: 'pennywise',
-    num: '04',
-    title: 'Pennywise',
-    subtitle: 'Smart Expense Tracker',
-    description:
-      'A smart expense-tracking application designed to help users monitor spending and manage personal finances.',
-    image: ASSETS.pennywisePreview,
-    demo: 'https://khanxstack.github.io/Pennywise-smart-expense-tracker/',
-    repo: 'https://github.com/khanxstack/Pennywise-smart-expense-tracker',
-  },
-];
+function ProjectCaseStudyModal({ project, onClose }: ProjectCaseStudyModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+
+    const getFocusable = () => {
+      if (!dialogRef.current) return [] as HTMLElement[];
+      return Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => el.offsetParent !== null);
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = getFocusable();
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [onClose]);
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/82 backdrop-blur-md"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={`case-study-title-${project.id}`}
+        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[#55585E]/55 bg-[#0A0B0F] shadow-[0_32px_90px_-16px_rgba(0,0,0,0.95)]"
+      >
+        {/* Top Bar */}
+        <div className="sticky top-0 z-20 flex items-center justify-between gap-4 px-5 sm:px-7 py-4 bg-[#0A0B0F]/95 border-b border-white/10 backdrop-blur-md">
+          <div className="flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.18em] text-[#92949A] min-w-0">
+            <span className="text-[#E5E4E2] tabular-nums">{project.num}</span>
+            <span aria-hidden="true" className="text-[#55585E]">
+              ·
+            </span>
+            <span className="truncate">{project.tag}</span>
+          </div>
+          <button
+            ref={closeButtonRef}
+            type="button"
+            onClick={onClose}
+            aria-label="Close case study"
+            className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-white/15 bg-white/[0.04] text-[#E5E4E2] hover:bg-[#E5E4E2] hover:text-[#050507] transition-colors shrink-0 cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Cover Image */}
+        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#050507] border-b border-white/10">
+          <SafeImage
+            src={project.coverImage}
+            alt={`${project.title} preview`}
+            loading="eager"
+            fallbackLabel={project.label}
+            className="w-full h-full object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0B0F] via-transparent to-transparent opacity-65"
+          />
+        </div>
+
+        {/* Body Content */}
+        <div className="p-6 sm:p-8 flex flex-col gap-7">
+          <div className="flex flex-col gap-2">
+            <h3
+              id={`case-study-title-${project.id}`}
+              className="font-headline text-2xl sm:text-3xl font-semibold text-[#E5E4E2] leading-tight text-balance"
+            >
+              {project.title}
+            </h3>
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#C0C0C0]">
+              {project.subtitle}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-5 border-t border-white/10">
+            <div className="flex flex-col gap-2">
+              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#92949A]">
+                Purpose
+              </span>
+              <p className="text-sm leading-relaxed text-[#C9CBD0] text-pretty">
+                {project.purpose}
+              </p>
+            </div>
+            <div className="flex flex-col gap-2">
+              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#92949A]">
+                Overview
+              </span>
+              <p className="text-sm leading-relaxed text-[#C9CBD0] text-pretty">
+                {project.overview}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-3 pt-5 border-t border-white/10">
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#92949A]">
+              Key Highlights
+            </span>
+            <ul className="flex flex-col gap-2.5">
+              {project.features.map((feature) => (
+                <li
+                  key={feature}
+                  className="flex items-start gap-3 text-sm text-[#D8D8D8] leading-relaxed"
+                >
+                  <CheckCircle2 className="w-4 h-4 text-[#C0C0C0] shrink-0 mt-0.5" />
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="flex flex-col gap-3 pt-5 border-t border-white/10">
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#92949A]">
+              Stack &amp; Technologies
+            </span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono uppercase tracking-[0.12em] text-[#E5E4E2]">
+              {project.tech.map((tech, idx) => (
+                <span key={tech} className="inline-flex items-center gap-4">
+                  <span>{tech}</span>
+                  {idx < project.tech.length - 1 && (
+                    <span aria-hidden="true" className="text-[#55585E]">
+                      ·
+                    </span>
+                  )}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 pt-5 border-t border-white/10">
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#E5E4E2] text-[#050507] px-5 py-2.5 text-xs font-semibold tracking-[0.06em] uppercase hover:bg-white transition-colors whitespace-nowrap"
+            >
+              <span>Live Demo</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href={project.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#55585E] text-[#E5E4E2] px-5 py-2.5 text-xs font-semibold tracking-[0.06em] uppercase hover:border-[#E5E4E2] hover:bg-white/5 transition-colors whitespace-nowrap"
+            >
+              <Code2 className="w-3.5 h-3.5" />
+              <span>GitHub Source</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function SelectedWorkSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [caseStudyProject, setCaseStudyProject] = useState<ProjectItem | null>(null);
   const introRef = useRef<HTMLParagraphElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   const galleryItems = useMemo<CircularGalleryItem[]>(
     () =>
-      SHOWCASE_PROJECTS.map((project) => ({
-        image: project.image,
-        text: project.title,
-        description: `${project.subtitle} — ${project.description}`,
-        alt: `${project.title} — ${project.subtitle} preview`,
+      PROJECTS.map((project) => ({
+        image: project.coverImage,
+        text: project.label,
+        description: `${project.subtitle} — ${project.overview}`,
+        alt: `${project.label} — ${project.subtitle} preview`,
       })),
     []
   );
 
-  const activeProject = SHOWCASE_PROJECTS[activeIndex % SHOWCASE_PROJECTS.length] ?? SHOWCASE_PROJECTS[0];
+  const activeProject = PROJECTS[activeIndex % PROJECTS.length] ?? PROJECTS[0];
+
+  const closeCaseStudy = () => {
+    setCaseStudyProject(null);
+    requestAnimationFrame(() => triggerRef.current?.focus());
+  };
 
   return (
     <section
@@ -136,7 +280,7 @@ export function SelectedWorkSection() {
       </div>
 
       {/* Full-Width Interactive WebGL2 CircularGallery */}
-      <div className="relative w-full h-[460px] sm:h-[540px] md:h-[580px]">
+      <div className="relative w-full h-[400px] sm:h-[520px] md:h-[580px]">
         <CircularGallery
           items={galleryItems}
           bend={3}
@@ -153,7 +297,7 @@ export function SelectedWorkSection() {
           snap={true}
           openOnClick={true}
           intro={true}
-          font="bold 28px Figtree"
+          font="bold 28px 'Radio Canada Big', sans-serif"
           onActiveChange={setActiveIndex}
           onItemClick={(_item, index) => setActiveIndex(index)}
         />
@@ -163,7 +307,7 @@ export function SelectedWorkSection() {
       <div className="max-w-3xl mx-auto px-6 md:px-10 pt-4 flex flex-col items-center text-center gap-4">
         <div className="flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.18em] text-[#92949A]">
           <span aria-live="polite" className="tabular-nums text-[#E5E4E2]">
-            {activeProject.num} / {String(SHOWCASE_PROJECTS.length).padStart(2, '0')}
+            {activeProject.num} / {String(PROJECTS.length).padStart(2, '0')}
           </span>
           <span aria-hidden="true" className="text-[#55585E]">
             ·
@@ -172,15 +316,25 @@ export function SelectedWorkSection() {
         </div>
 
         <p className="text-sm sm:text-base leading-relaxed text-[#AFAFAF] max-w-xl text-pretty">
-          {activeProject.description}
+          {activeProject.overview}
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <button
+            ref={triggerRef}
+            type="button"
+            onClick={() => setCaseStudyProject(activeProject)}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#E5E4E2] text-[#050507] px-5 py-2.5 text-xs font-semibold tracking-[0.06em] uppercase hover:bg-white transition-colors whitespace-nowrap cursor-pointer"
+          >
+            <FileText className="w-3.5 h-3.5" />
+            <span>View Case Study</span>
+          </button>
+
           <a
             href={activeProject.demo}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#E5E4E2] text-[#050507] px-5 py-2.5 text-xs font-semibold tracking-[0.06em] uppercase hover:bg-white transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#55585E] text-[#E5E4E2] px-5 py-2.5 text-xs font-semibold tracking-[0.06em] uppercase hover:border-[#E5E4E2] hover:bg-white/5 transition-colors whitespace-nowrap"
           >
             <span>Live Demo</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -197,6 +351,10 @@ export function SelectedWorkSection() {
           </a>
         </div>
       </div>
+
+      {caseStudyProject && (
+        <ProjectCaseStudyModal project={caseStudyProject} onClose={closeCaseStudy} />
+      )}
     </section>
   );
 }

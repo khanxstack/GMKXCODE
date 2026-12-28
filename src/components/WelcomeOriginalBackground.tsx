@@ -198,6 +198,12 @@ export const WelcomeOriginalBackground = forwardRef<WelcomeOriginalBackgroundHan
         return;
       }
 
+      const onGalaxyContextLost = (e: Event) => {
+        e.preventDefault();
+        setGalaxyFallback(true);
+      };
+      canvas.addEventListener('webglcontextlost', onGalaxyContextLost);
+
       const compile = (type: number, src: string) => {
         const sh = gl.createShader(type);
         if (!sh) return null;
@@ -263,7 +269,7 @@ export const WelcomeOriginalBackground = forwardRef<WelcomeOriginalBackgroundHan
       const resize = () => {
         const dpr = isSoftwareGl
           ? 1
-          : Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2);
+          : Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1 : 2);
         width = Math.max(2, Math.floor(window.innerWidth * dpr));
         height = Math.max(2, Math.floor(window.innerHeight * dpr));
         canvas.width = width;
@@ -310,8 +316,8 @@ export const WelcomeOriginalBackground = forwardRef<WelcomeOriginalBackgroundHan
         gl.uniform1f(u.warpBoost, warpRef.current.velocity + warpRef.current.exitWarp);
         gl.uniform2f(u.mouse, smoothMX, smoothMY);
         gl.uniform1f(u.mouseActive, mouseActive);
-        gl.uniform1f(u.layers, window.innerWidth < 768 ? 3 : 4);
-        gl.uniform1f(u.density, window.innerWidth < 768 ? 0.85 : 1.0);
+        gl.uniform1f(u.layers, window.innerWidth < 768 ? 2.5 : 4);
+        gl.uniform1f(u.density, window.innerWidth < 768 ? 0.78 : 1.0);
         gl.bindVertexArray(vao);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       };
@@ -367,9 +373,12 @@ export const WelcomeOriginalBackground = forwardRef<WelcomeOriginalBackgroundHan
         }
       };
 
+      const isTouchOnly = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
       window.addEventListener('resize', resize);
-      window.addEventListener('pointermove', onPointerMove, { passive: true });
-      document.addEventListener('mouseleave', onPointerLeave);
+      if (!isTouchOnly) {
+        window.addEventListener('pointermove', onPointerMove, { passive: true });
+        document.addEventListener('mouseleave', onPointerLeave);
+      }
       window.addEventListener('click', onBackgroundClick);
 
       tick();
@@ -379,12 +388,16 @@ export const WelcomeOriginalBackground = forwardRef<WelcomeOriginalBackgroundHan
         cancelAnimationFrame(frameId);
         window.clearTimeout(frameId);
         window.removeEventListener('resize', resize);
-        window.removeEventListener('pointermove', onPointerMove);
-        document.removeEventListener('mouseleave', onPointerLeave);
+        if (!isTouchOnly) {
+          window.removeEventListener('pointermove', onPointerMove);
+          document.removeEventListener('mouseleave', onPointerLeave);
+        }
         window.removeEventListener('click', onBackgroundClick);
+        canvas.removeEventListener('webglcontextlost', onGalaxyContextLost);
         gl.deleteBuffer(buf);
         gl.deleteVertexArray(vao);
         gl.deleteProgram(prog);
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
       };
     }, []);
 
@@ -411,9 +424,13 @@ export const WelcomeOriginalBackground = forwardRef<WelcomeOriginalBackgroundHan
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.1;
       renderer.setPixelRatio(
-        isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2)
+        isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 2)
       );
       renderer.setSize(window.innerWidth, window.innerHeight);
+      const onThreeContextLost = (e: Event) => {
+        e.preventDefault();
+      };
+      renderer.domElement.addEventListener('webglcontextlost', onThreeContextLost);
       mount.appendChild(renderer.domElement);
 
       const scene = new THREE.Scene();
@@ -564,7 +581,10 @@ export const WelcomeOriginalBackground = forwardRef<WelcomeOriginalBackgroundHan
         pointerX = (e.clientX / window.innerWidth) * 2 - 1;
         pointerY = -(e.clientY / window.innerHeight) * 2 + 1;
       };
-      window.addEventListener('pointermove', onPointerMove, { passive: true });
+      const isTouchOnly = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+      if (!isTouchOnly) {
+        window.addEventListener('pointermove', onPointerMove, { passive: true });
+      }
 
       const onResize = () => {
         camera.aspect = window.innerWidth / window.innerHeight;
@@ -669,6 +689,7 @@ export const WelcomeOriginalBackground = forwardRef<WelcomeOriginalBackgroundHan
         window.clearTimeout(frameId);
         window.removeEventListener('pointermove', onPointerMove);
         window.removeEventListener('resize', onResize);
+        renderer.domElement.removeEventListener('webglcontextlost', onThreeContextLost);
         if (mount.contains(renderer.domElement)) mount.removeChild(renderer.domElement);
         knotGeo.dispose();
         knotCollarGeo.dispose();
@@ -685,6 +706,7 @@ export const WelcomeOriginalBackground = forwardRef<WelcomeOriginalBackgroundHan
         pMat.dispose();
         envTex.dispose();
         renderer.dispose();
+        renderer.forceContextLoss();
       };
     }, []);
 

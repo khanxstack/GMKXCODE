@@ -236,6 +236,7 @@ export function DepthCarousel({
                 <SafeImage
                   src={item.image}
                   alt={item.alt}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
                   fallbackLabel={item.title}
                   className="gmkx-dc-img"
                 />

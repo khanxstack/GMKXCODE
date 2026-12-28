@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { ArrowUpRight, Github } from 'lucide-react';
 import { InfiniteSpiralGallery } from './InfiniteSpiralGallery';
 import { Magnet } from './Magnet';
@@ -7,7 +7,6 @@ import { VariableProximity } from './VariableProximity';
 import { ParticleText } from './ParticleText';
 
 export function HeroSection() {
-  const [step, setStep] = useState(6);
   const introRef = useRef<HTMLParagraphElement>(null);
 
   return (
@@ -19,16 +18,14 @@ export function HeroSection() {
       <div className="col-span-12 lg:col-span-6 flex flex-col items-start gap-6">
         <a
           href="#services"
-          className={`inline-flex items-center gap-2 text-xs font-mono tracking-[0.14em] uppercase text-[#C7CDD8] hover:text-white transition-all duration-300 ${
-            step >= 1 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
-          }`}
+          className="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-[0.14em] uppercase text-[#F2F3F5] hover:text-white transition-colors duration-300 [text-shadow:0_1px_10px_rgba(0,0,0,0.92),0_0_2px_rgba(0,0,0,0.98)]"
         >
           <ParticleText
             text="CRAFTING SOFTWARE"
-            particleSize={1.45}
-            density={5}
-            color="#E7E7E5"
-            highlightColor="#D8D8D5"
+            particleSize={1.75}
+            density={3}
+            color="#F2F3F5"
+            highlightColor="#FFFFFF"
             highlightMode="motion"
             shape="circle"
             intro="gather"
@@ -41,19 +38,16 @@ export function HeroSection() {
             idleDrift={0.08}
             trigger="mount"
             fontSize="12px"
-            fontWeight={600}
+            fontWeight={700}
             fontFamily='"JetBrains Mono", monospace'
             glow={false}
+            className="drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)] drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]"
           />
-          <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+          <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-[#F2F3F5] drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)]" />
         </a>
 
         {/* TechText Hero Heading with semantic screen-reader h1 */}
-        <div
-          className={`w-full transition-all duration-500 ${
-            step >= 2 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+        <div className="w-full">
           <h1 className="sr-only">Designing Ideas Through Code.</h1>
           <TechText
             text="Designing Ideas Through Code."
@@ -85,9 +79,7 @@ export function HeroSection() {
         {/* Personal Introduction with VariableProximity */}
         <p
           ref={introRef}
-          className={`text-base md:text-lg leading-relaxed text-[#A3A3A3] max-w-xl text-pretty transition-all duration-500 ${
-            step >= 3 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
-          }`}
+          className="text-base md:text-lg leading-relaxed text-[#A3A3A3] max-w-xl text-pretty"
         >
           <strong className="font-medium text-[#E7E7E5]">
             <VariableProximity
@@ -122,11 +114,7 @@ export function HeroSection() {
         </p>
 
         {/* Two Magnet-Wrapped Hero CTA Buttons */}
-        <div
-          className={`flex flex-wrap items-center gap-3 pt-1 transition-all duration-500 ${
-            step >= 4 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
-          }`}
-        >
+        <div className="flex flex-wrap items-center gap-3 pt-1">
           <Magnet
             padding={90}
             magnetStrength={3}
@@ -169,11 +157,7 @@ export function HeroSection() {
         </div>
 
         {/* Identity Strip with ParticleText */}
-        <div
-          className={`pt-4 border-t border-white/10 w-full flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#A3A3A3] transition-all duration-500 ${
-            step >= 5 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
-          }`}
-        >
+        <div className="pt-4 border-t border-white/10 w-full flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#A3A3A3]">
           <ParticleText
             text="GMKXCODE"
             particleSize={1.45}
@@ -227,13 +211,13 @@ export function HeroSection() {
             />
           </a>
           <span aria-hidden="true" className="text-[#404040]">·</span>
-          <a href="#contact" className="hover:text-[#F5F2EB] transition-colors">
+          <a href="#contact" className="max-w-full hover:text-[#F5F2EB] transition-colors">
             <ParticleText
               text="Open to technical collaborations"
               particleSize={1.25}
               density={6}
-              color="#AFAFAF"
-              highlightColor="#E7E7E5"
+              color="#C4C4C2"
+              highlightColor="#F2F3F5"
               highlightMode="motion"
               shape="circle"
               intro="gather"
@@ -248,43 +232,9 @@ export function HeroSection() {
               fontSize="12px"
               fontWeight={400}
               glow={false}
+              className="max-w-full overflow-hidden"
             />
           </a>
-        </div>
-
-        {/* Subtle Sequence Replay Controls */}
-        <div
-          className={`flex items-center gap-3 text-[11px] font-mono text-[#777777] transition-opacity duration-300 ${
-            step >= 6 ? 'opacity-100' : 'opacity-90'
-          }`}
-        >
-          <span className="tabular-nums text-[#A3A3A3]">0{step} / 06</span>
-          {step < 6 ? (
-            <>
-              <button
-                type="button"
-                onClick={() => setStep((s) => Math.min(6, s + 1))}
-                className="text-[#D8D8D8] hover:text-white cursor-pointer"
-              >
-                Next Step →
-              </button>
-              <button
-                type="button"
-                onClick={() => setStep(6)}
-                className="hover:text-[#D8D8D8] cursor-pointer"
-              >
-                Show All
-              </button>
-            </>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setStep(1)}
-              className="hover:text-[#D8D8D8] cursor-pointer"
-            >
-              Replay Reveal
-            </button>
-          )}
         </div>
       </div>
 

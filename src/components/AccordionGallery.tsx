@@ -275,6 +275,7 @@ export function AccordionGallery({
               <SafeImage
                 src={item.image}
                 alt={item.alt}
+                loading="lazy"
                 fallbackLabel={item.label}
                 className="accordion-gallery-img"
               />

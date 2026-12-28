@@ -62,8 +62,12 @@
   filter: grayscale(1) contrast(1.06) brightness(0.42);
 }
 
+.accordion-gallery-panel[data-grayscale='false'][data-active='false'] .accordion-gallery-media {
+  filter: saturate(0.85) brightness(0.62) contrast(1.04);
+}
+
 .accordion-gallery-panel[data-active='true'] .accordion-gallery-media {
-  filter: grayscale(0.08) contrast(1.04) brightness(0.9);
+  filter: contrast(1.03) brightness(0.96);
 }
 
 .accordion-gallery-img {

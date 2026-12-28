@@ -7,9 +7,11 @@ export interface GooeyNavProps {
   onChange: (index: number) => void;
   theme?: 'dark' | 'light';
   color?: string;
+  colors?: string[];
   activeTextColor?: string;
   size?: 'sm' | 'md' | 'lg';
   frame?: boolean;
+  scrollable?: boolean;
   particleCount?: number;
   spread?: number;
   animationTime?: number;
@@ -48,6 +50,7 @@ const GN_FS = `#version 300 es
   uniform vec2 uRes;
   uniform vec4 uPill;       // cx, cy, halfW, halfH in px (from bottom-left)
   uniform vec3 uColor;
+  uniform vec3 uDropColors[3];
   uniform float uGooey;
   uniform vec3 uDrops[16];  // x, y, r in px
   uniform int uDropCount;
@@ -66,18 +69,23 @@ const GN_FS = `#version 300 es
     vec2 px = vUv * uRes;
     float d = sdRoundedBox(px - uPill.xy, uPill.zw, uPill.w);
     float k = mix(6.0, 26.0, uGooey);
+    vec3 col = uColor;
 
     for (int i = 0; i < 16; i++) {
       if (i >= uDropCount) break;
       vec3 dr = uDrops[i];
       if (dr.z > 0.2) {
         float cd = length(px - dr.xy) - dr.z;
+        float blend = clamp(1.0 - max(0.0, cd) / max(1.0, k * 1.4), 0.0, 1.0);
+        int ci = i - (i / 3) * 3;
+        vec3 dc = ci == 0 ? uDropColors[0] : (ci == 1 ? uDropColors[1] : uDropColors[2]);
+        col = mix(col, dc, blend * 0.55);
         d = smin(d, cd, k);
       }
     }
 
     float alpha = smoothstep(1.2, -1.2, d);
-    fragColor = vec4(uColor * alpha, alpha);
+    fragColor = vec4(col * alpha, alpha);
   }
 `;
 
@@ -94,8 +102,11 @@ export function GooeyNav({
   activeIndex,
   onChange,
   color = '#C0C0C0',
+  colors,
   activeTextColor = '#090A0D',
+  size = 'md',
   frame = false,
+  scrollable = false,
   particleCount = 12,
   spread = 34,
   animationTime = 500,
@@ -127,6 +138,7 @@ export function GooeyNav({
     drops: [] as Droplet[],
     pad: 26,
   });
+  const wakeRef = useRef<() => void>(() => {});
 
   const measureActive = (idx: number, burst: boolean) => {
     const nav = navRef.current;
@@ -175,6 +187,7 @@ export function GooeyNav({
       }
       st.drops = newDrops;
     }
+    wakeRef.current();
   };
 
   useEffect(() => {
@@ -188,7 +201,9 @@ export function GooeyNav({
     if (!nav || !canvas || fallback) return;
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
+    const isMobileOrTouch =
+      window.innerWidth < 768 || window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    if (prefersReduced || isMobileOrTouch) {
       setFallback(true);
       return;
     }
@@ -198,6 +213,12 @@ export function GooeyNav({
       setFallback(true);
       return;
     }
+
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      setFallback(true);
+    };
+    canvas.addEventListener('webglcontextlost', onContextLost);
 
     const compile = (type: number, src: string) => {
       const sh = gl.createShader(type);
@@ -244,10 +265,21 @@ export function GooeyNav({
     const uRes = gl.getUniformLocation(prog, 'uRes');
     const uPill = gl.getUniformLocation(prog, 'uPill');
     const uColor = gl.getUniformLocation(prog, 'uColor');
+    const uDropColors = gl.getUniformLocation(prog, 'uDropColors');
     const uGooey = gl.getUniformLocation(prog, 'uGooey');
     const uDrops = gl.getUniformLocation(prog, 'uDrops');
     const uDropCount = gl.getUniformLocation(prog, 'uDropCount');
     const rgb = hexToRgbNorm(color);
+    const palette = [
+      hexToRgbNorm(colors?.[0] ?? color),
+      hexToRgbNorm(colors?.[1] ?? color),
+      hexToRgbNorm(colors?.[2] ?? '#FFFFFF'),
+    ];
+    const dropColorsArray = new Float32Array([
+      palette[0][0], palette[0][1], palette[0][2],
+      palette[1][0], palette[1][1], palette[1][2],
+      palette[2][0], palette[2][1], palette[2][2],
+    ]);
     gl.clearColor(0, 0, 0, 0);
 
     const resize = () => {
@@ -271,9 +303,13 @@ export function GooeyNav({
 
     let lastTs = performance.now();
     let rafId = 0;
+    let inView = true;
+    let destroyed = false;
     const dropArray = new Float32Array(16 * 3);
 
     const tick = (now: number) => {
+      rafId = 0;
+      if (destroyed || !inView || document.hidden) return;
       const dt = Math.min(48, Math.max(1, now - lastTs));
       lastTs = now;
       const st = animRef.current;
@@ -312,6 +348,7 @@ export function GooeyNav({
       gl.uniform2f(uRes, canvas.width, canvas.height);
       gl.uniform4f(uPill, st.cx, st.cy, st.hw, st.hh);
       gl.uniform3f(uColor, rgb[0], rgb[1], rgb[2]);
+      gl.uniform3fv(uDropColors, dropColorsArray);
       gl.uniform1f(uGooey, gooeyness);
       gl.uniform3fv(uDrops, dropArray);
       gl.uniform1i(uDropCount, alive);
@@ -319,69 +356,127 @@ export function GooeyNav({
       gl.bindVertexArray(vao);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
+      const moving =
+        alive > 0 ||
+        Math.abs(st.tcx - st.cx) > 0.15 ||
+        Math.abs(st.tcy - st.cy) > 0.15 ||
+        Math.abs(st.vx) > 0.05 ||
+        Math.abs(st.vy) > 0.05 ||
+        Math.abs(st.thw - st.hw) > 0.15 ||
+        Math.abs(st.thh - st.hh) > 0.15;
+
+      if (moving) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        st.cx = st.tcx;
+        st.cy = st.tcy;
+        st.hw = st.thw;
+        st.hh = st.thh;
+      }
+    };
+
+    const wake = () => {
+      if (destroyed || rafId || !inView || document.hidden) return;
+      lastTs = performance.now();
       rafId = requestAnimationFrame(tick);
     };
-    rafId = requestAnimationFrame(tick);
+    wakeRef.current = wake;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries.some((entry) => entry.isIntersecting);
+        if (inView) wake();
+        else if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      },
+      { rootMargin: '60px 0px' }
+    );
+    io.observe(nav);
+
+    const onVisibility = () => {
+      if (document.hidden && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else if (!document.hidden && inView) {
+        wake();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    wake();
 
     return () => {
-      cancelAnimationFrame(rafId);
+      destroyed = true;
+      wakeRef.current = () => {};
+      if (rafId) cancelAnimationFrame(rafId);
       ro.disconnect();
+      io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      canvas.removeEventListener('webglcontextlost', onContextLost);
       gl.deleteBuffer(buf);
       gl.deleteVertexArray(vao);
       gl.deleteProgram(prog);
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [color, fallback, gooeyness, wobble]);
 
   return (
     <div
-      ref={navRef}
-      role="tablist"
-      aria-label={ariaLabel}
-      className={`gmkx-gooey-nav ${className}`.trim()}
-      style={frame ? { border: '1px solid rgba(229,228,226,0.12)' } : undefined}
+      className="gmkx-gooey-scroll-wrap"
+      data-scrollable={scrollable ? 'true' : 'false'}
     >
-      {fallback ? (
-        <span
-          aria-hidden="true"
-          className="gmkx-gooey-pill-fallback"
-          style={{
-            backgroundColor: color,
-            width: pillRect.width,
-            height: pillRect.height,
-            transform: `translate3d(${pillRect.left}px, ${pillRect.top}px, 0)`,
-            left: 0,
-            top: 0,
-          }}
-        />
-      ) : (
-        <canvas ref={canvasRef} className="gmkx-gooey-canvas" aria-hidden="true" />
-      )}
-
-      {items.map((label, idx) => {
-        const isActive = idx === activeIndex;
-        const isHovered = hoverEffect && hoverIdx === idx && !isActive;
-        return (
-          <button
-            key={label}
-            ref={(el) => {
-              btnRefs.current[idx] = el;
-            }}
-            type="button"
-            role="tab"
-            aria-selected={isActive}
-            onClick={() => onChange(idx)}
-            onMouseEnter={() => setHoverIdx(idx)}
-            onMouseLeave={() => setHoverIdx(null)}
-            className="gmkx-gooey-btn"
+      <div
+        ref={navRef}
+        role="tablist"
+        aria-label={ariaLabel}
+        data-frame={frame ? 'true' : 'false'}
+        data-size={size}
+        className={`gmkx-gooey-nav ${className}`.trim()}
+      >
+        {fallback ? (
+          <span
+            aria-hidden="true"
+            className="gmkx-gooey-pill-fallback"
             style={{
-              color: isActive ? activeTextColor : isHovered ? '#E5E4E2' : '#92949A',
+              backgroundColor: color,
+              width: pillRect.width,
+              height: pillRect.height,
+              transform: `translate3d(${pillRect.left}px, ${pillRect.top}px, 0)`,
+              left: 0,
+              top: 0,
             }}
-          >
-            {label}
-          </button>
-        );
-      })}
+          />
+        ) : (
+          <canvas ref={canvasRef} className="gmkx-gooey-canvas" aria-hidden="true" />
+        )}
+
+        {items.map((label, idx) => {
+          const isActive = idx === activeIndex;
+          const isHovered = hoverEffect && hoverIdx === idx && !isActive;
+          return (
+            <button
+              key={label}
+              ref={(el) => {
+                btnRefs.current[idx] = el;
+              }}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => onChange(idx)}
+              onMouseEnter={() => setHoverIdx(idx)}
+              onMouseLeave={() => setHoverIdx(null)}
+              className="gmkx-gooey-btn"
+              style={{
+                color: isActive ? activeTextColor : isHovered ? '#E5E4E2' : '#9E9FA5',
+              }}
+            >
+              {label}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

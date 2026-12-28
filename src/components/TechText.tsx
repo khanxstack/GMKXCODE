@@ -71,7 +71,8 @@ export function TechText({
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isTouchOnly = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const isMobile = window.innerWidth < 768;
+    let dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
     let cssW = 300;
     let cssH = 100;
     let activeFontSize = fontSize;
@@ -86,7 +87,7 @@ export function TechText({
     const layout = () => {
       const rect = wrap.getBoundingClientRect();
       cssW = Math.max(200, Math.floor(rect.width || wrap.parentElement?.clientWidth || 600));
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2);
 
       // Fit text responsively into 1 or 2 crisp lines
       let fSize = Math.min(fontSize, Math.max(26, Math.floor(cssW * 0.13)));
@@ -301,26 +302,29 @@ export function TechText({
     io.observe(wrap);
 
     const onPointerMove = (e: PointerEvent) => {
-      if (prefersReduced || isTouchOnly || e.pointerType === 'touch') return;
+      if (prefersReduced || isTouchOnly || e.pointerType === 'touch' || !inView) return;
       const rect = canvas.getBoundingClientRect();
       pointerX = e.clientX - rect.left;
       pointerY = e.clientY - rect.top;
+      const wasActive = pointerActive;
       pointerActive =
         pointerX >= -reach &&
         pointerX <= rect.width + reach &&
         pointerY >= -reach &&
         pointerY <= rect.height + reach;
-      if (pointerActive && inView) ensureDraw();
-      else if (inView) ensureDraw();
+      if (pointerActive || wasActive) ensureDraw();
     };
 
     const onPointerLeave = () => {
+      if (!pointerActive) return;
       pointerActive = false;
       ensureDraw();
     };
 
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    document.addEventListener('mouseleave', onPointerLeave);
+    if (!prefersReduced && !isTouchOnly) {
+      window.addEventListener('pointermove', onPointerMove, { passive: true });
+      document.addEventListener('mouseleave', onPointerLeave);
+    }
 
     document.fonts?.ready.then(() => {
       layout();
@@ -331,8 +335,10 @@ export function TechText({
       cancelAnimationFrame(rafId);
       ro.disconnect();
       io.disconnect();
-      window.removeEventListener('pointermove', onPointerMove);
-      document.removeEventListener('mouseleave', onPointerLeave);
+      if (!prefersReduced && !isTouchOnly) {
+        window.removeEventListener('pointermove', onPointerMove);
+        document.removeEventListener('mouseleave', onPointerLeave);
+      }
     };
   }, [
     accentColor,

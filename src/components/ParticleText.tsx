@@ -88,6 +88,7 @@ export function ParticleText({
 
     let rafId = 0;
     let destroyed = false;
+    let inView = true;
     let particles: DustParticle[] = [];
     let cssW = 80;
     let cssH = 24;
@@ -97,12 +98,17 @@ export function ParticleText({
     let startTime = performance.now();
     let settled = false;
 
+    const scheduleFrame = () => {
+      if (destroyed || rafId || !inView || document.hidden) return;
+      rafId = requestAnimationFrame(draw);
+    };
+
     const buildParticles = () => {
       const comp = window.getComputedStyle(measureEl);
       const rect = measureEl.getBoundingClientRect();
       cssW = Math.max(18, Math.ceil(rect.width) + 12);
       cssH = Math.max(14, Math.ceil(rect.height) + 8);
-      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 2);
 
       canvas.width = Math.floor(cssW * dpr);
       canvas.height = Math.floor(cssH * dpr);
@@ -169,7 +175,8 @@ export function ParticleText({
     };
 
     const draw = (now: number) => {
-      if (destroyed) return;
+      rafId = 0;
+      if (destroyed || !inView || document.hidden) return;
       ctx.clearRect(0, 0, cssW, cssH);
 
       const elapsed = now - startTime;
@@ -235,17 +242,44 @@ export function ParticleText({
       }
 
       if (anyMoving || pointerInside) {
-        rafId = requestAnimationFrame(draw);
+        scheduleFrame();
       } else {
         settled = true;
       }
     };
 
     buildParticles();
-    rafId = requestAnimationFrame(draw);
+    scheduleFrame();
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((entry) => entry.isIntersecting);
+        inView = visible;
+        if (visible && !document.hidden) {
+          if (!settled) scheduleFrame();
+        } else if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      },
+      { rootMargin: '80px 0px' }
+    );
+    io.observe(wrap);
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      } else if (inView && !settled) {
+        scheduleFrame();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
 
     const onPointerMove = (e: PointerEvent) => {
-      if (isTouchOnly || e.pointerType === 'touch') return;
+      if (!inView || document.hidden || e.pointerType === 'touch') return;
       const rect = canvas.getBoundingClientRect();
       const inside =
         e.clientX >= rect.left - 12 &&
@@ -258,27 +292,38 @@ export function ParticleText({
         pointerInside = inside;
         if (settled) {
           settled = false;
-          rafId = requestAnimationFrame(draw);
+          scheduleFrame();
         }
       } else if (inside && settled) {
         settled = false;
-        rafId = requestAnimationFrame(draw);
+        scheduleFrame();
       }
     };
 
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    const listenPointer = !isTouchOnly && pointerRepel > 0;
+    if (listenPointer) {
+      window.addEventListener('pointermove', onPointerMove, { passive: true });
+    }
+
     document.fonts?.ready.then(() => {
       if (!destroyed) {
         buildParticles();
-        cancelAnimationFrame(rafId);
-        rafId = requestAnimationFrame(draw);
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        scheduleFrame();
       }
     });
 
     return () => {
       destroyed = true;
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('pointermove', onPointerMove);
+      if (rafId) cancelAnimationFrame(rafId);
+      io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      if (listenPointer) {
+        window.removeEventListener('pointermove', onPointerMove);
+      }
     };
   }, [
     color,
